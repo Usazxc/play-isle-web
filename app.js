@@ -71,14 +71,14 @@ function translatePage(){
   switcher.title=t('language')+' · '+t('label');
   switcher.setAttribute('aria-label',switcher.title);
   for(const button of choices)button.setAttribute('aria-pressed',button.dataset.locale===language);
-  $('.brand').setAttribute('aria-label',t('brand')+' · '+t('home'));
+  $('.brand').setAttribute('aria-label',t('brand'));
   $('.close').setAttribute('aria-label',t('close'));
   $('.mobileSearch').setAttribute('aria-label',t('searchLabel'));
   $('#search').placeholder=t('search');
   $('#search').setAttribute('aria-label',t('searchLabel'));
   $('.add').setAttribute('aria-label',t('random'));
   if(release)$('#updates').innerHTML=`v${esc(release)} ${esc(t('updates'))} ${icon('open')}`;
-  nav={home:t('home'),apps:t('apps'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
+  nav={games:t('home'),apps:t('apps'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
   desc={rank:t(release?'curated':'weekly'),likes:t('likeHint'),recent:t('recentHint')};
 }
 function showLanguages(open,restoreFocus=false){
@@ -132,7 +132,7 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'13';
+  const version=document.documentElement.dataset.assets||'14';
   const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
@@ -146,7 +146,7 @@ function badge(n){
   return `<span aria-label="${t('place').replace('{n}',n)}" class="rank medal-${n}">${twig}<b>${n}</b>${twig}</span>`;
 }
 function ranked(){
-  const mobileHome=view==='home'&&phone();
+  const mobileHome=(view==='home'||view==='games')&&phone();
   return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||
     (mobileHome?Number(b.device==='both')-Number(a.device==='both'):0));
 }
@@ -196,23 +196,31 @@ function vote(g,card=true){
  const label=on?t('unvote'):t('vote');
  return toggle('vote',g,card?'vote':'action',on,'up',label,card?weekly(g.id):`<span>${t('vote')}</span>${weekly(g.id)}`);
 }
-function filter(){
+function filter(all){
   const term=query();
-  const all=ranked();
   if(term)return all.filter(g=>searchIndex.get(g.id).includes(term));
-  if(view==='home'||view==='apps')return all.filter(g=>g.kind===(view==='apps'?'app':'game'));
+  if(view==='home'||view==='games')return all.filter(g=>g.kind==='game');
+  if(view==='apps')return all.filter(g=>g.kind==='app');
   let list=all;
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
   return list;
 }
 function render(){
-  document.title=active?active.texts[language].name+' · '+t('brand'):t('brand')+' · '+nav[view];
+  const home=view==='home'&&!query(),games=view==='games'&&!query();
+  const title=query()?t('results'):home?nav.apps+' · '+nav.games:nav[view];
+  document.title=active?active.texts[language].name+' · '+t('brand'):t('brand')+' · '+title;
+  if(home&&!active)$('.brand').setAttribute('aria-current','page');
+  else $('.brand').removeAttribute('aria-current');
   $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}"${view===k&&!query()?' class="current" aria-current="page"':''}>${esc(n)}</a>`).join('');
   if(active)return;
-  const list=filter(),home=view==='home'&&!query();
-  $('.hero').hidden=!home;$('.pageIntro').hidden=home;
-  $('#pageTitle').textContent=query()?t('results'):nav[view];
+  const all=ranked(),list=filter(all);
+  const featured=home&&all.find(g=>g.kind==='app');
+  $('#homeApps').hidden=!featured;
+  $('#featuredApp').innerHTML=featured?appTile(featured):'';
+  $('#gamesHeading').hidden=!home;
+  $('.hero').hidden=!games;$('.pageIntro').hidden=home||games;
+  $('#pageTitle').textContent=title;
   const count=t(list.length===1?'one':'count').replace('{n}',list.length);
   $('#caption').textContent=query()?`“${$('#search').value}” · ${count}`:desc[view]||'';
   $('#caption').hidden=!$('#caption').textContent;
@@ -271,10 +279,11 @@ function route(){
  $('#play').innerHTML='';$('#play').hidden=!game;$('#shelf').hidden=!!game;
  document.body.classList.toggle('playing',!!game);
  if(game){
-   if(!query()&&(view==='home'||view==='apps'))view=game.kind==='app'?'apps':'home';
+   if(!query()&&game.kind==='app'&&(view==='home'||view==='games'))view='apps';
+   if(!query()&&game.kind==='game'&&view==='apps')view='games';
    launch(game);window.scrollTo(0,0);return
  }
- const next=Object.keys(nav).includes(hash)?hash:'home';
+ const next=Object.hasOwn(nav,hash)?hash:'home';
  if(hash&&next!==hash)history.replaceState(null,'','#home');
  if(next!==view||!returning){reset();lastTop=0}
  view=next;render();window.scrollTo(0,lastTop);
@@ -345,7 +354,7 @@ document.addEventListener('click',e=>{
    $('#searchBox').classList.toggle('open');
    if($('#searchBox').classList.contains('open'))$('#search').focus();break;
  case 'recent':go('recent');break;
- case 'reset':reset();go('home');break;
+ case 'reset':reset();go('games');break;
  case 'random':case 'next':randomGame();break;
  case 'like':
    likes=likes.includes(id)?likes.filter(k=>k!==id):[id,...likes];save('likes',likes);
@@ -360,7 +369,7 @@ document.addEventListener('click',e=>{
  }
 });
 $('#search').oninput=()=>{
- if(active||(view!=='home'&&view!=='apps')){
+ if(active||!['home','games','apps'].includes(view)){
    const val=$('#search').value;history.replaceState(null,'','#home');route();$('#search').value=val;
  }
  render();window.scrollTo(0,0);

@@ -1,8 +1,10 @@
-# PlayIsle 即玩岛 · H5 v0.13.0
+# PlayIsle 即玩岛 · H5 v0.14.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
 PlayIsle opens in English. Use the globe in the top right to choose from 12 languages. Your browser remembers your choice.
+
+首页直接展示[创新应用](https://usazxc.github.io/play-isle-web/#apps)和[游戏库](https://usazxc.github.io/play-isle-web/#games)。点击左上角的 PlayIsle 标志可返回首页。
 
 ## Usazxc 的原创游戏
 
