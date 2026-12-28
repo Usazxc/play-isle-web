@@ -53,7 +53,7 @@ function startGame(canvas,id) {
     for(const [x,y,r] of stars)disk(x,(y+offset*r)%600,r,'#e1dfffbd')
   }
   const landscape=['race','sword'].includes(id)&&typeof Image==='function'?new Image():null;
-  if(landscape)landscape.src='assets/landscapes.jpg?v=784c544581f8';
+  if(landscape)landscape.src='assets/landscapes.jpg?v=927294b638d0';
   function scenery(index){
     if(landscape?.naturalWidth){
       const width=landscape.naturalWidth;

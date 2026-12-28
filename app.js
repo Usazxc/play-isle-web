@@ -24,11 +24,11 @@ const paths = {
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
 const categories=['全部游戏','动作','竞速','射击','模拟','益智','棋牌','休闲'];
-const nav={home:'发现游戏',china:'国产专区',rank:'排行榜',likes:'我的收藏'};
+const nav={home:'发现游戏',china:'国产专区',github:'GitHub',rank:'排行榜',likes:'我的收藏'};
 const release=document.documentElement.dataset.release;
 const github='https://github.com/Usazxc/play-isle-web';
 const more={recent:'最近玩过',search:'搜索结果'};
-const desc={china:'收录国内开发者的作品，另设国风与中文精选。欢迎提交游戏。',rank:'本周推荐票 · 每周一北京时间零点重新统计，同票按精选顺序展示。',likes:'保存在当前浏览器，点击爱心可取消收藏。',recent:'按最近打开的顺序排列，记录仅保存在此浏览器。'};
+const desc={github:'在 X 上发现的网页游戏。点击封面直接玩，带箭头的游戏会打开官方试玩页。',china:'收录国内开发者的作品，另设国风与中文精选。欢迎提交游戏。',rank:'本周推荐票 · 每周一北京时间零点重新统计，同票按精选顺序展示。',likes:'保存在当前浏览器，点击爱心可取消收藏。',recent:'按最近打开的顺序排列，记录仅保存在此浏览器。'};
 const devices={both:'手机、电脑均可玩',mobile:'手机可玩',desktop:'电脑可玩'};
 const read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('isle.'+k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('isle.'+k,JSON.stringify(v))}catch{}};
@@ -58,8 +58,8 @@ const weekly=id=>release?Number(mine.includes(id)):votes[id]||0;
 const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save('recent',recent)};
 // Editorial order for equal scores.
 const featured=['race','earth','breakwater','sword','gomoku','star'];
-const library=['bamboo','lantern','maze','gems','cats','stack','handle','life','sand','tiles'];
-const localPicks=['sword','lantern','gomoku','bamboo','handle','life'];
+const library=[...Object.keys(githubGames),'bamboo','lantern','maze','gems','cats','stack','handle','life','sand','tiles'];
+const localPicks=['crystal','tanks','wings','chess','mahjong','pixel','geometry','sword','lantern','gomoku','bamboo','handle','life'];
 const notes={
  race:'在夜间车流中变道，收集金币。',
  earth:'从地球出发，飞向空间站和深空。',
@@ -79,6 +79,7 @@ const notes={
  tiles:'滑动合并相同的数字，挑战 2048。'
 };
 function cover(g,priority=false){
+  if(g.preview)return `<span class="previewFallback" aria-hidden="true">${esc(g.name)}</span><img class="art remote" alt="${esc(g.name)}实机画面" width="960" height="540" src="${esc(g.preview)}" loading="${priority?'eager':'lazy'}" decoding="async" referrerpolicy="no-referrer">`;
   const version=document.documentElement.dataset.assets||'4';
   return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="${priority?'eager':'lazy'}">`;
 }
@@ -102,9 +103,17 @@ function ranked(){
   const position=g=>{const i=order.indexOf(g.id);return i<0?order.length:i};
   return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||position(a)-position(b));
 }
+// Keep attribution links above the card-wide play target.
+function sources(g){
+  if(!g.repo)return '';
+  return `<div class="sources"><a href="https://github.com/${esc(g.repo)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.name)} GitHub 仓库">GitHub ${icon('open')}</a><a href="https://x.com/${esc(g.post)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.name)} X 原帖">X 原帖 ${icon('open')}</a></div>`;
+}
+document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement&&e.target.classList.contains('remote'))e.target.hidden=true;
+},true);
 function tile(g,n,priority=false){
   const external=g.mode==='link';
-  const mode=external?'作者网站':g.device==='desktop'?'电脑可玩':g.device==='mobile'?'手机可玩':'双端可玩';
+  const mode=external&&!g.repo?'作者网站':g.device==='desktop'?'电脑可玩':g.device==='mobile'?'手机可玩':'双端可玩';
   const hint=esc(notes[g.id]||g.help);
   return `<article class="card${external?' external':''}${n&&n<=3?' podium top'+n:''}">
     ${external?'':`<div class="cover">${cover(g,priority)}${badge(n)}
@@ -112,8 +121,8 @@ function tile(g,n,priority=false){
     </div>`}
     <div class="row"><div class="details"><h3><a href="${player(g)}" ${attrs(g)} title="${esc(g.name)} · ${hint}">${esc(g.name)}${external?icon('open'):''}</a></h3>
     ${external?`<p>${hint}</p>`:''}
-    <small><span>@${esc(g.author)}</span><span>${mode}</span></small></div>
-    <div class="react">${heart(g)}${vote(g)}</div></div>
+    <small><span title="${esc(g.author)}">${g.repo&&!g.preview&&g.id!=='geometry'?'':'@'}${esc(g.author)}</span><span>${mode}</span></small></div>
+    <div class="react">${heart(g)}${vote(g)}</div></div>${sources(g)}
     </article>`;
 }
 const toggle=(action,g,cls,pressed,symbol,word,inner='')=>`<button class="${cls} ${pressed?(action==='vote'?'voted':'liked'):''}" aria-pressed="${pressed}" aria-label="${pressed?'取消':''}${word}《${esc(g.name)}》" title="${pressed?'取消':''}${word}" data-id="${g.id}" data-action="${action}">${icon(symbol)}${inner}</button>`;
@@ -127,7 +136,8 @@ function filter(){
   const device=$('#device').value;
   let list=ranked().filter(g=>(category==='全部游戏'||g.genre===category||g.tag===category)
     &&(device==='all'||g.device==='both'||device===g.device)
-    &&(!query()||[g.name,g.genre,g.tag,g.author,g.keywords].join(' ').toLowerCase().includes(query())));
+    &&(!query()||[g.name,g.genre,g.tag,g.author,g.keywords,g.repo,g.repo?'GitHub X 推特':''].join(' ').toLowerCase().includes(query())));
+  if(view==='github')list=list.filter(g=>g.repo);
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='china')list=[...list.filter(g=>g.cn),...list.filter(g=>localPicks.includes(g.id))];
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
@@ -138,7 +148,7 @@ function render(){
   $('.hero').hidden=!home;$('.pageIntro').hidden=home;
   $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}" class="${view===k?'current':''}">${n}</a>`).join('');
   $('#pageTitle').textContent=query()?'搜索结果':nav[view]||more[view];
-  $('#caption').textContent=query()?`“${$('#search').value}” · 找到 ${list.length} 款游戏`:desc[view]||'';
+  $('#caption').textContent=view==='github'&&!query()?`共 ${list.length} 款 · ${desc.github}`:query()?`“${$('#search').value}” · 找到 ${list.length} 款游戏`:desc[view]||'';
   $('#deviceLabel').textContent=$('#device').selectedOptions[0].textContent;
   $('#countdown').textContent=release?`收录 ${items.length} 款游戏`:countdown();
   $('#chips').innerHTML=categories.map(k=>`<button class="chip ${category===k?'chosen':''}" data-genre="${k}" aria-pressed="${category===k}">${k==='全部游戏'?'全部':k}</button>`).join('');
@@ -152,9 +162,10 @@ function render(){
   const card=g=>tile(g,view==='rank'?ranks.indexOf(g)+1:0);
   const grid=builtIn.slice(picks.length).map((g,i)=>{
     const section=view==='china'&&!g.cn&&(i===0||builtIn[i-1].cn)?'<h2 class="subhead">国风与中文精选</h2>':'';
-    return section+card(g);
+    const heading=spotlight&&g.preview&&(!i||!builtIn[picks.length+i-1].preview)?'<h2 class="subhead sectionTitle">GitHub 新游 <a href="#github">查看全部 '+Object.keys(githubGames).length+' 款 '+icon('arrow')+'</a></h2>':spotlight&&!g.preview&&i>0&&builtIn[picks.length+i-1].preview?'<h2 class="subhead">更多站内游戏</h2>':'';
+    return section+heading+card(g);
   }).join('');
-  const links=external.length?'<h2 class="subhead">前往作者网站</h2>'+external.map(card).join(''):'';
+  const links=external.length?'<h2 class="subhead">前往官方试玩页</h2>'+external.map(card).join(''):'';
   $('#grid').innerHTML=grid+links;
   $('#empty').hidden=!!list.length;
   $('#empty h2').textContent=({likes:!likes.length&&'还没有收藏，点游戏旁边的爱心试试',recent:!recent.length&&'玩过的游戏会出现在这里'})[view]||'没有符合条件的游戏，换个筛选试试';
@@ -177,7 +188,7 @@ function launch(g){
     </div>
     <div class="toolbar"><p><strong>玩法</strong>${esc(g.help)}</p><div class="playActions">
     ${ok&&frame?original:''}${ok&&(native||frame)?`<button class="action" data-action="restart">${icon('restart')}重开</button><button class="action" data-action="full">${icon('full')}全屏</button>`:''}
-    <button class="primary" data-action="next">下一款${icon('next')}</button></div></div>`;
+    <button class="primary" data-action="next">下一款${icon('next')}</button></div></div>${sources(g)}`;
   buttons();
   if(!ok||(!frame&&!native))return;
   remember(g.id);
