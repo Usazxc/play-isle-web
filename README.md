@@ -1,10 +1,12 @@
-# PlayIsle 即玩岛 · H5 v0.15.0
+# PlayIsle 即玩岛 · H5 v0.16.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
 PlayIsle opens in English. Use the globe in the top right to choose from 12 languages. Your browser remembers your choice.
 
 首页默认打开导航第一项[创新应用](https://usazxc.github.io/play-isle-web/#apps)，第二项是[游戏库](https://usazxc.github.io/play-isle-web/#games)。点击左上角的 PlayIsle 标志可回到创新应用。
+
+选游戏封面可直接开玩。选封面下方的「详情」可查看玩法、支持设备、开发技术与开发所用的 AI 模型，还可以分享详情页。未核实的模型标为「尚未确认」。[查看 Salty Knuckles 的详情](https://usazxc.github.io/play-isle-web/#details/saltyknuckles)
 
 ## Usazxc 的原创游戏
 

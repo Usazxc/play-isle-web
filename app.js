@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const escapes = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>escapes[c]);
 const paths = {
+  info:'<circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.3"/>',
   globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   clock:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2"/>',
@@ -35,7 +36,7 @@ const platform=(g,lang=language)=>[locales[lang][g.device],g.requires].filter(Bo
 const items=catalog;
 const findGame=id=>items.find(g=>g.id===id);
 // Search every language, including after the player switches languages mid-search.
-const searchIndex=new Map(items.map(g=>[g.id,[g.author,...Object.keys(locales).flatMap(lang=>{
+const searchIndex=new Map(items.map(g=>[g.id,[g.author,g.production?.tech,g.production?.model,g.production?.tool,...Object.keys(locales).flatMap(lang=>{
   const {name,genre,tag,keywords}=g.texts[lang];
   return [name,genre,tag,keywords,platform(g,lang),g.kind==='app'?locales[lang].apps:''];
 })].join(' ').toLowerCase()]));
@@ -126,6 +127,7 @@ const query=()=>$('#search').value.toLowerCase().trim();
 const weekly=id=>release?Number(mine.includes(id)):votes[id]||0;
 const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save('recent',recent)};
 const official=g=>`href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" data-leave="${g.id}"`;
+const playTarget=g=>g.mode==='link'?official(g):`href="#play/${g.id}"`;
 document.addEventListener('error',e=>{
   if(e.target instanceof HTMLImageElement && e.target.classList.contains('remote'))e.target.hidden=true;
 },true);
@@ -133,7 +135,7 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'15';
+  const version=document.documentElement.dataset.assets||'16';
   const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
@@ -169,12 +171,14 @@ function appTile(g){
 function tile(g,n){
   const {name,genre,help}=g.texts[language];
   const link=g.mode==='link';
-  const target=link?official(g):`href="#play/${g.id}"`;
+  const more=g.production?`<a class="detailsLink" href="#details/${g.id}" aria-label="${esc(t('details')+' · '+name)}">${icon('info')}${esc(t('details'))}</a>`:'';
   return `<article class="card${link?' external':''}${n?' podium top'+n:''}">
     <div class="cover">${cover(g)}${badge(n)}
       <span class="hoverPlay" aria-hidden="true">${link?icon('open')+t(g.action||'official'):icon('play')+t('play')}</span>
     </div>
-    <div class="row"><div class="details"><h3><a ${target} title="${esc(name)} · ${esc(help)}">${esc(name)}${link?icon('open'):''}</a></h3>
+    <div class="row"><div class="details"><div class="titleBar">
+      <h3><a ${playTarget(g)} title="${esc(name)} · ${esc(help)}">${esc(name)}${link?icon('open'):''}</a></h3>${more}
+    </div>
     <small><span>${g.author==='Usazxc'?'@':''}${esc(g.author)}</span><span>${esc(genre)} · ${esc(platform(g))}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
   </article>`;
@@ -232,8 +236,39 @@ function buttons(){
  if(!active)return;
  $('#social').innerHTML=heart(active,false)+vote(active,false)+`<button class="action" data-action="share" aria-label="${t('copy')}">${icon('share')}<span>${t('share')}</span></button>`;
 }
+function renderDetails(){
+  const g=active,meta=g.production;
+  const {name,genre,tag,help}=g.texts[language];
+  const model=meta.model?meta.model+(meta.versionUnknown?' · '+t('unknownVersion'):''):t('unconfirmed');
+  const fact=(key,value)=>`<div><dt>${esc(t(key))}</dt><dd>${esc(value)}</dd></div>`;
+  const link=g.mode==='link';
+  const sourceHost=new URL(meta.source).hostname.replace(/^www\./,'');
+  $('#play').innerHTML=`<div class="playHead">
+    <button class="back" data-action="back">${icon('back')}${esc(t('back'))}</button>
+    <div class="playActions" id="social"></div></div>
+    <section class="gameProfile" aria-labelledby="detailTitle">
+      <a class="cover" ${playTarget(g)} aria-label="${esc(t(link?'official':'play')+' · '+name)}">${cover(g)}</a>
+      <div class="profileIntro">
+        <div class="profileGenre">${esc(genre)} · ${esc(tag)}</div>
+        <h1 id="detailTitle" tabindex="-1">${esc(name)}</h1>
+        <p>${esc(t('summary_'+g.id))}</p>
+        <a class="primary detailPlay" ${playTarget(g)}>${icon(link?'open':'play')}${esc(t(link?'official':'play'))}</a>
+      </div>
+      <dl class="gameFacts">
+        ${fact('developer',meta.studioUnknown?t('unconfirmed'):g.author)}
+        ${fact('devices',platform(g))}
+        ${fact('aiModel',model)}
+        ${meta.tool?fact('devTool',meta.tool):''}
+        ${fact('technology',meta.tech)}
+        <div><dt>${esc(t('source'))}</dt><dd><a href="${esc(meta.source)}" target="_blank" rel="noopener noreferrer">${esc(sourceHost)}${icon('open')}</a></dd></div>
+      </dl>
+      <div class="profileHelp"><h2>${esc(t('how'))}</h2><p>${esc(help)}</p></div>
+    </section>`;
+  buttons();
+}
 // Keep the live iframe in place when switching languages.
 function renderPlayerText(){
+  if($('.gameProfile'))return renderDetails();
   const g=active,{name,help}=g.texts[language];
   const stage=$('.stage'),frame=stage.querySelector('iframe');
   const original=`<a class="action" ${official(g)}>${icon('open')}${t('open')}</a>`;
@@ -253,8 +288,14 @@ function renderPlayerText(){
       `<button class="primary" data-action="next">${t('next')}${icon('next')}</button>`}</div>`;
   buttons();
 }
-function launch(g){
+function launch(g,details=false){
   active=g;
+  if(details){
+    render();
+    renderDetails();
+    $('#detailTitle').focus({preventScroll:true});
+    return;
+  }
   const embed=g.mode==='frame'&&!phone();
   const frame=embed?`<iframe title="${esc(g.texts[language].name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
       <button class="icon shrink" data-action="full">${icon('x')}</button>`:'';
@@ -267,7 +308,9 @@ function launch(g){
 }
 function route(){
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
- const hash=location.hash.slice(1),game=hash.startsWith('play/')&&findGame(hash.slice(5));
+ const hash=location.hash.slice(1);
+ const details=hash.startsWith('details/')&&findGame(hash.slice(8));
+ const game=details?.production?details:hash.startsWith('play/')&&findGame(hash.slice(5));
 
  if(game&&!active)lastTop=scrollY;
  const returning=!!active;
@@ -276,7 +319,7 @@ function route(){
  document.body.classList.toggle('playing',!!game);
  if(game){
    if(!query()&&(view==='games'||view==='apps'))view=game.kind==='app'?'apps':'games';
-   launch(game);window.scrollTo(0,0);return
+   launch(game,!!details);window.scrollTo(0,0);return
  }
  const next=Object.hasOwn(nav,hash)?hash:landing;
  if(hash&&next!==hash)history.replaceState(null,'','#'+landing);

@@ -23,8 +23,36 @@ const titles = [
   'soccer league training gamepad 足球 运动 体育 竞技 3D 联赛 训练 世界超级联赛 World Super League WSL Beta 手柄 横屏 5v5 11v11',
   {"author":"Nick Pravorov","device":"both","mode":"link","url":"https://pravorovnick.tech/baller/play/","preview":"https://pravorovnick.tech/baller/img/shot-player-comet-shot.webp"}]
 ];
+// Only credit AI models explicitly identified by the creator. A library, IDE or
+// rendering API does not identify a model. The source link is shown in Details.
+const production = {
+  breakwater:{
+    tech:'JavaScript · WebGL 2',
+    source:'https://github.com/Usazxc/breakwater'
+  },
+  earth:{
+    tech:'Three.js r160 · WebGL 2',
+    source:'https://github.com/Usazxc/beyond-earth-play/blob/main/CREDITS.md'
+  },
+  saltyknuckles:{
+    tech:'Three.js · JavaScript',model:'Claude Opus 5.6',tool:'Claude Code',
+    source:'https://www.reddit.com/r/ClaudeAI/comments/1yrta0l/i_told_opus_56_to_megacook_and_swarm_a_level_of/'
+  },
+  asteroid:{
+    tech:'Unity · WebAssembly',model:'Claude',versionUnknown:true,
+    source:'https://sketchnscript.com/software/asteroid-outlaw/'
+  },
+  theogony:{
+    tech:'Three.js · WebGPU',studioUnknown:true,
+    source:'https://theogony.app/'
+  },
+  baller:{
+    tech:'Three.js · WebGL · Web Audio',
+    source:'https://pravorovnick.tech/'
+  }
+};
 const catalog = titles.map(([id,title,genre,tag,keywords,source])=>{
-  const game={id,kind:'game',...source,texts:{}};
+  const game={id,kind:'game',...source,production:production[id],texts:{}};
   for(const [lang,copy] of Object.entries(locales)){
     let name=title;
     if(id==='breakwater')name=({zh:'破浪突击',tw:'破浪突擊'})[lang]||title;
