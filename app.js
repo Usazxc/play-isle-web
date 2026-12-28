@@ -58,7 +58,7 @@ document.addEventListener('error',e=>{
 function cover(g){
   if(g.preview)return `<span class="fallback" aria-hidden="true">${esc(g.name)}</span>
     <img class="art remote" alt="${esc(g.name)} 官方预览" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'8';
+  const version=document.documentElement.dataset.assets||'9';
   return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">

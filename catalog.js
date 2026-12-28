@@ -12,7 +12,10 @@ const titles = [
   {author:'Sketch & Script Studio',device:'both',mode:'link',url:'https://sketchnscript.com/software/asteroid-outlaw/app.html',
    preview:'https://sketchnscript.com/software/asteroid-outlaw/media/share.jpg'}],
  ['theogony','THEOGONY · 试玩版','策略','即时战略','在 Hauvelo 群岛指挥族人采集、建造，施展法术改变地形。用支持硬件 WebGPU 的电脑浏览器打开官网，点击 Play，再选 Start match。首次开局加载较久。','神谱 部落 海岛 群岛 神明 模拟 RTS Hauvelo Demo 1v1',
-  {author:'theogony.app',device:'desktop',requires:'WebGPU',mode:'link',url:'https://theogony.app/'}]
+  {author:'theogony.app',device:'desktop',requires:'WebGPU',mode:'link',url:'https://theogony.app/'}],
+ ['baller','Baller · 测试版','足球','体育','首次进入先选视角，在更衣室点击 Done。主菜单选 Play，挑好球队后点击 Start Match 开球。手机建议横屏，电脑支持键鼠和手柄。','足球 运动 体育 竞技 3D 联赛 训练 世界超级联赛 World Super League WSL Beta 手柄 横屏 5v5 11v11',
+  {author:'Nick Pravorov',device:'both',mode:'link',url:'https://pravorovnick.tech/baller/play/',
+   preview:'https://pravorovnick.tech/baller/img/shot-player-comet-shot.webp'}]
 ];
 const catalog = titles.map(([id,name,genre,tag,help,keywords,source])=>({
   id,name,genre,tag,help,keywords,...source

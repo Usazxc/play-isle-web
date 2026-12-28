@@ -1,4 +1,4 @@
-# PlayIsle 即玩岛 · H5 v0.8.0
+# PlayIsle 即玩岛 · H5 v0.9.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
@@ -13,6 +13,7 @@
 
 - [Salty Knuckles](https://indieailabs.com/saltyknuckles/) · Indie AI Labs 的单人或双人横版格斗游戏。
 - [Asteroid Outlaw: The Cove Runner](https://sketchnscript.com/software/asteroid-outlaw/app.html) · Sketch & Script Studio 的 3D 太空射击游戏。
+- [Baller 测试版](https://pravorovnick.tech/baller/play/) · Nick Pravorov 的 3D 足球游戏，可参加联赛或单人训练，手机建议横屏。
 
 ## 电脑试玩
 
