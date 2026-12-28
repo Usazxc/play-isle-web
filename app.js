@@ -28,6 +28,7 @@ const release=document.documentElement.dataset.release;
 const github='https://github.com/Usazxc/play-isle-web';
 const desc={rank:'每周一按北京时间重新统计推荐票。',likes:'点击爱心可取消收藏。',recent:'按最近打开的顺序排列。'};
 const devices={desktop:'电脑键鼠',both:'手机 · 电脑'};
+const platform=g=>g.requires?`${devices[g.device]} · ${g.requires}`:devices[g.device];
 const read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('isle.'+k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('isle.'+k,JSON.stringify(v))}catch{}};
 const items=catalog;
@@ -55,9 +56,9 @@ document.addEventListener('error',e=>{
   if(e.target instanceof HTMLImageElement && e.target.classList.contains('remote'))e.target.hidden=true;
 },true);
 function cover(g){
-  if(g.mode==='link')return `<span class="fallback" aria-hidden="true">${esc(g.name)}</span>
+  if(g.preview)return `<span class="fallback" aria-hidden="true">${esc(g.name)}</span>
     <img class="art remote" alt="${esc(g.name)} 官方预览" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'7';
+  const version=document.documentElement.dataset.assets||'8';
   return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
@@ -82,7 +83,7 @@ function tile(g,n){
       <span class="hoverPlay" aria-hidden="true">${link?icon('open')+'官网开玩':icon('play')+'Play'}</span>
     </div>
     <div class="row"><div class="details"><h3><a ${target} title="${esc(g.name)} · ${esc(g.help)}">${esc(g.name)}${link?icon('open'):''}</a></h3>
-    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${g.genre} · ${devices[g.device]}</span></small></div>
+    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${g.genre} · ${esc(platform(g))}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
   </article>`;
 }
@@ -94,7 +95,7 @@ function vote(g,card=true){
  return toggle('vote',g,card?'vote':'action',on,'up','推荐',card?weekly(g.id):`<span>推荐</span>${weekly(g.id)}`);
 }
 function filter(){
-  let list=ranked().filter(g=>!query()||[g.name,g.genre,g.tag,g.author,g.keywords,devices[g.device]].join(' ').toLowerCase().includes(query()));
+  let list=ranked().filter(g=>!query()||[g.name,g.genre,g.tag,g.author,g.keywords,platform(g)].join(' ').toLowerCase().includes(query()));
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
   return list;
@@ -127,7 +128,7 @@ function launch(g){
     stage=`<div class="warning"><h2>建议使用电脑键鼠</h2><p>你可以复制游戏链接，在电脑浏览器中继续。</p>${original}</div>`;
   }
   $('#play').innerHTML=`<div class="playHead"><button class="back" data-action="back">${icon('back')}返回</button>
-    <div class="meta"><h2>${esc(g.name)}</h2><span>${esc(g.author)} · ${devices[g.device]}</span></div>
+    <div class="meta"><h2>${esc(g.name)}</h2><span>${esc(g.author)} · ${esc(platform(g))}</span></div>
     <div class="playActions" id="social"></div></div>
     <div class="stage ${g.mode}">${stage}</div>
     <div class="toolbar"><p><strong>玩法</strong>${esc(g.help)}</p><div class="playActions">

@@ -10,7 +10,9 @@ const titles = [
    preview:'https://indieailabs.com/saltyknuckles/preview.jpg?v=5'}],
  ['asteroid','Asteroid Outlaw: The Cove Runner','射击','太空','驾驶飞船穿过小行星带，采矿、运货，躲避巡逻队。首次加载需要一点时间，支持触屏、键盘和手柄。','小行星 星际 飞船 3D 街机 采矿 货运 手柄',
   {author:'Sketch & Script Studio',device:'both',mode:'link',url:'https://sketchnscript.com/software/asteroid-outlaw/app.html',
-   preview:'https://sketchnscript.com/software/asteroid-outlaw/media/share.jpg'}]
+   preview:'https://sketchnscript.com/software/asteroid-outlaw/media/share.jpg'}],
+ ['theogony','THEOGONY · 试玩版','策略','即时战略','在 Hauvelo 群岛指挥族人采集、建造，施展法术改变地形。用支持硬件 WebGPU 的电脑浏览器打开官网，点击 Play，再选 Start match。首次开局加载较久。','神谱 部落 海岛 群岛 神明 模拟 RTS Hauvelo Demo 1v1',
+  {author:'theogony.app',device:'desktop',requires:'WebGPU',mode:'link',url:'https://theogony.app/'}]
 ];
 const catalog = titles.map(([id,name,genre,tag,help,keywords,source])=>({
   id,name,genre,tag,help,keywords,...source

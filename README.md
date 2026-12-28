@@ -1,4 +1,4 @@
-# PlayIsle 即玩岛 · H5 v0.7.0
+# PlayIsle 即玩岛 · H5 v0.8.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
@@ -14,4 +14,8 @@
 - [Salty Knuckles](https://indieailabs.com/saltyknuckles/) · Indie AI Labs 的单人或双人横版格斗游戏。
 - [Asteroid Outlaw: The Cove Runner](https://sketchnscript.com/software/asteroid-outlaw/app.html) · Sketch & Script Studio 的 3D 太空射击游戏。
 
-点击这两款游戏的封面可前往作者官网。收藏、置顶和最近玩过保存在当前浏览器。网站更新沿用同一个首页地址。
+## 电脑试玩
+
+- [THEOGONY 试玩版](https://theogony.app/) · 在 Hauvelo 群岛建造营地、施展法术，与另一支部落交战。需要支持硬件 WebGPU 的电脑浏览器和键鼠。首次开局加载较久。
+
+点击独立游戏或试玩版封面可前往各自官网。收藏、置顶和最近玩过保存在当前浏览器。网站更新沿用同一个首页地址。
