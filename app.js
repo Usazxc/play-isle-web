@@ -27,10 +27,10 @@ const nav={home:'游戏库',likes:'我的收藏',recent:'最近玩过',rank:'排
 const release=document.documentElement.dataset.release;
 const github='https://github.com/Usazxc/play-isle-web';
 const desc={rank:'每周一按北京时间重新统计推荐票。',likes:'点击爱心可取消收藏。',recent:'按最近打开的顺序排列。'};
-const devices={desktop:'电脑键鼠'};
+const devices={desktop:'电脑键鼠',both:'手机 · 电脑'};
 const read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('isle.'+k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('isle.'+k,JSON.stringify(v))}catch{}};
-const items=originals;
+const items=catalog;
 const findGame=id=>items.find(g=>g.id===id);
 function savedIds(key){
  const ids=read(key);
@@ -50,8 +50,14 @@ if(release){
 const query=()=>$('#search').value.toLowerCase().trim();
 const weekly=id=>release?Number(mine.includes(id)):votes[id]||0;
 const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save('recent',recent)};
+const official=g=>`href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" data-leave="${g.id}"`;
+document.addEventListener('error',e=>{
+  if(e.target instanceof HTMLImageElement && e.target.classList.contains('remote'))e.target.hidden=true;
+},true);
 function cover(g){
-  const version=document.documentElement.dataset.assets||'6';
+  if(g.mode==='link')return `<span class="fallback" aria-hidden="true">${esc(g.name)}</span>
+    <img class="art remote" alt="${esc(g.name)} 官方预览" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
+  const version=document.documentElement.dataset.assets||'7';
   return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
@@ -64,15 +70,19 @@ function badge(n){
   return `<span aria-label="第 ${n} 名" class="rank medal-${n}">${twig}<b>${n}</b>${twig}</span>`;
 }
 function ranked(){
-  return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id));
+  const mobileHome=view==='home'&&phone();
+  return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||
+    (mobileHome?Number(b.device==='both')-Number(a.device==='both'):0));
 }
 function tile(g,n){
-  return `<article class="card${n?' podium top'+n:''}">
+  const link=g.mode==='link';
+  const target=link?official(g):`href="#play/${g.id}"`;
+  return `<article class="card${link?' external':''}${n?' podium top'+n:''}">
     <div class="cover">${cover(g)}${badge(n)}
-      <span class="hoverPlay" aria-hidden="true">${icon('play')}Play</span>
+      <span class="hoverPlay" aria-hidden="true">${link?icon('open')+'官网开玩':icon('play')+'Play'}</span>
     </div>
-    <div class="row"><div class="details"><h3><a href="#play/${g.id}" title="${esc(g.name)} · ${esc(g.help)}">${esc(g.name)}</a></h3>
-    <small><span>@${esc(g.author)}</span><span>${g.genre} · ${devices[g.device]}</span></small></div>
+    <div class="row"><div class="details"><h3><a ${target} title="${esc(g.name)} · ${esc(g.help)}">${esc(g.name)}${link?icon('open'):''}</a></h3>
+    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${g.genre} · ${devices[g.device]}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
   </article>`;
 }
@@ -84,7 +94,7 @@ function vote(g,card=true){
  return toggle('vote',g,card?'vote':'action',on,'up','推荐',card?weekly(g.id):`<span>推荐</span>${weekly(g.id)}`);
 }
 function filter(){
-  let list=ranked().filter(g=>!query()||[g.name,g.genre,g.tag,g.author,g.keywords].join(' ').toLowerCase().includes(query()));
+  let list=ranked().filter(g=>!query()||[g.name,g.genre,g.tag,g.author,g.keywords,devices[g.device]].join(' ').toLowerCase().includes(query()));
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
   return list;
@@ -105,15 +115,21 @@ function buttons(){
 }
 function launch(g){
   active=g;
-  const ok=!phone();
-  const original=`<a class="action" target="_blank" rel="noopener noreferrer" href="${esc(g.url)}" data-leave="${g.id}">${icon('open')}独立打开</a>`;
+  const ok=g.mode==='frame'&&!phone();
+  const original=`<a class="action" ${official(g)}>${icon('open')}独立打开</a>`;
+  let stage;
+  if(g.mode==='link'){
+    stage=`${cover(g)}<a class="primary visit" ${official(g)}>${icon('open')}前往官网开玩</a>`;
+  }else if(ok){
+    stage=`<iframe title="${esc(g.name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
+      <button class="icon shrink" data-action="full" aria-label="退出全屏">${icon('x')}</button>`;
+  }else{
+    stage=`<div class="warning"><h2>建议使用电脑键鼠</h2><p>你可以复制游戏链接，在电脑浏览器中继续。</p>${original}</div>`;
+  }
   $('#play').innerHTML=`<div class="playHead"><button class="back" data-action="back">${icon('back')}返回</button>
     <div class="meta"><h2>${esc(g.name)}</h2><span>${esc(g.author)} · ${devices[g.device]}</span></div>
     <div class="playActions" id="social"></div></div>
-    <div class="stage ${g.mode}">
-      ${ok?`<iframe title="${esc(g.name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>`:`<div class="warning"><h2>建议使用电脑键鼠</h2><p>你可以复制游戏链接，在电脑浏览器中继续。</p>${original}</div>`}
-      <button class="icon shrink" data-action="full" aria-label="退出全屏">${icon('x')}</button>
-    </div>
+    <div class="stage ${g.mode}">${stage}</div>
     <div class="toolbar"><p><strong>玩法</strong>${esc(g.help)}</p><div class="playActions">
     ${ok?original:''}${ok?`<button class="action" data-action="restart">${icon('restart')}重开</button><button class="action" data-action="full">${icon('full')}全屏</button>`:''}
     <button class="primary" data-action="next">下一款${icon('next')}</button></div></div>`;
@@ -140,7 +156,10 @@ function go(target){
  if(location.hash==='#'+target)route();else location.hash=target;
 }
 function randomGame(){
- const pool=items.filter(g=>g!==active);
+ const rest=items.filter(g=>g!==active);
+ const mobile=phone()?rest.filter(g=>g.device==='both'):[];
+ const pool=mobile.length?mobile:rest;
+ if(!pool.length)return;
  const dest='#play/'+pool[Math.floor(Math.random()*pool.length)].id;
  if(active)location.replace(dest);else location.hash=dest;
 }

@@ -1,10 +1,17 @@
 'use strict';
-// Only these two projects can appear in the catalog or be opened by a shared URL.
+// Only our own games run inside PlayIsle. Other games open on their authors' sites.
 const titles = [
- ['breakwater','破浪突击','射击','动作','WASD 移动，J 射击，K 跳跃。按 Enter 开始任务。','Breakwater 闯关 海港'],
- ['earth','Beyond Earth','模拟','太空','使用键鼠选择任务，按提示操控。首次进入轨道需要加载较多资源。','超越地球 星际探索 发射']
+ ['breakwater','破浪突击','射击','动作','WASD 移动，J 射击，K 跳跃。按 Enter 开始任务。','Breakwater 闯关 海港',
+  {author:'Usazxc',device:'desktop',mode:'frame',url:'https://usazxc.github.io/breakwater/'}],
+ ['earth','Beyond Earth','模拟','太空','使用键鼠选择任务，按提示操控。首次进入轨道需要加载较多资源。','超越地球 星际探索 发射',
+  {author:'Usazxc',device:'desktop',mode:'frame',url:'https://usazxc.github.io/beyond-earth-play/?v=131'}],
+ ['saltyknuckles','Salty Knuckles','格斗','动作','从三名角色中选一位，在雨夜的码头一路突围。可以单人闯关，也可以两人并肩作战。','saltyknuckles 街机 横版 双人 海港 霓虹 手柄',
+  {author:'Indie AI Labs',device:'both',mode:'link',url:'https://indieailabs.com/saltyknuckles/',
+   preview:'https://indieailabs.com/saltyknuckles/preview.jpg?v=5'}],
+ ['asteroid','Asteroid Outlaw: The Cove Runner','射击','太空','驾驶飞船穿过小行星带，采矿、运货，躲避巡逻队。首次加载需要一点时间，支持触屏、键盘和手柄。','小行星 星际 飞船 3D 街机 采矿 货运 手柄',
+  {author:'Sketch & Script Studio',device:'both',mode:'link',url:'https://sketchnscript.com/software/asteroid-outlaw/app.html',
+   preview:'https://sketchnscript.com/software/asteroid-outlaw/media/share.jpg'}]
 ];
-const originals = titles.map(([id,name,genre,tag,help,keywords])=>({
-  id,name,genre,tag,help,keywords,device:'desktop',author:'Usazxc',mode:'frame',
-  url:id==='breakwater'?'https://usazxc.github.io/breakwater/':'https://usazxc.github.io/beyond-earth-play/?v=131'
+const catalog = titles.map(([id,name,genre,tag,help,keywords,source])=>({
+  id,name,genre,tag,help,keywords,...source
 }));
