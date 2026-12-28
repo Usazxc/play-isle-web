@@ -56,8 +56,8 @@ const query=()=>$('#search').value.toLowerCase().trim();
 const findGame=id=>items.find(g=>g.id===id);
 const weekly=id=>release?Number(mine.includes(id)):votes[id]||0;
 const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save('recent',recent)};
-// Cover coordinates also establish the editorial tiebreaker when votes are equal.
-const featured=['race','earth','sword','gomoku','breakwater','star'];
+// Editorial order for equal scores.
+const featured=['race','earth','breakwater','sword','gomoku','star'];
 const library=['bamboo','lantern','maze','gems','cats','stack','handle','life','sand','tiles'];
 const localPicks=['sword','lantern','gomoku','bamboo','handle','life'];
 const notes={
@@ -78,11 +78,9 @@ const notes={
  sand:'试试水、沙与火相遇会发生什么。',
  tiles:'滑动合并相同的数字，挑战 2048。'
 };
-function cover(g){
-  const primary=featured.includes(g.id), sheet=primary?featured:library, n=sheet.indexOf(g.id);
-  if(n<0)return `<div class="art userArt">${esc(Array.from(g.name).slice(0,2).join(''))}</div>`;
-  const cols=primary?3:2, rows=sheet.length/cols;
-  return `<div class="art ${primary?'featured':'library'}" style="background-position:${n%cols*100/(cols-1)}% ${Math.floor(n/cols)*100/(rows-1)}%"></div>`;
+function cover(g,priority=false){
+  const version=document.documentElement.dataset.assets||'4';
+  return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="${priority?'eager':'lazy'}">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
  <path d="M14 31C3 24 0 12 9 2C1 13 5 25 14 31" />
@@ -104,16 +102,17 @@ function ranked(){
   const position=g=>{const i=order.indexOf(g.id);return i<0?order.length:i};
   return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||position(a)-position(b));
 }
-function tile(g,n){
-  const mode=g.mode==='link'?'作者网站':g.device==='desktop'?'电脑可玩':g.device==='mobile'?'手机可玩':'双端可玩';
-  const symbol=g.mode==='link'?'open':g.device==='both'?'devices':g.device;
-  return `<article class="card${n&&n<=3?' podium top'+n:''}">
-    <div class="cover">${cover(g)}${badge(n)}
-      <span class="badges" title="${devices[g.device]}">${icon(symbol)}${mode}</span>
-      <span class="hoverPlay" aria-hidden="true">${icon(g.mode==='link'?'open':'play')}</span>
-    </div>
-    <div class="row"><div class="details"><h3><a href="${player(g)}" ${attrs(g)} title="${esc(g.name)} · ${devices[g.device]}">${esc(g.name)}</a></h3>
-    <p>${esc(notes[g.id]||g.help)}</p><small>${esc(g.author)}<i></i>${esc(g.genre)}</small></div>
+function tile(g,n,priority=false){
+  const external=g.mode==='link';
+  const mode=external?'作者网站':g.device==='desktop'?'电脑可玩':g.device==='mobile'?'手机可玩':'双端可玩';
+  const hint=esc(notes[g.id]||g.help);
+  return `<article class="card${external?' external':''}${n&&n<=3?' podium top'+n:''}">
+    ${external?'':`<div class="cover">${cover(g,priority)}${badge(n)}
+      <span class="hoverPlay" aria-hidden="true">${icon('play')}Play</span>
+    </div>`}
+    <div class="row"><div class="details"><h3><a href="${player(g)}" ${attrs(g)} title="${esc(g.name)} · ${hint}">${esc(g.name)}${external?icon('open'):''}</a></h3>
+    ${external?`<p>${hint}</p>`:''}
+    <small><span>@${esc(g.author)}</span><span>${mode}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
     </article>`;
 }
@@ -144,11 +143,19 @@ function render(){
   $('#countdown').textContent=release?`收录 ${items.length} 款游戏`:countdown();
   $('#chips').innerHTML=categories.map(k=>`<button class="chip ${category===k?'chosen':''}" data-genre="${k}" aria-pressed="${category===k}">${k==='全部游戏'?'全部':k}</button>`).join('');
   const ranks=ranked();
-  $('#grid').innerHTML=list.map((g,i)=>{
-    const section=view==='china'&&!g.cn&&(i===0||list[i-1].cn)?'<h2 class="subhead">国风与中文精选</h2>':'';
-    const count=view==='rank'||(home&&category==='全部游戏'&&$('#device').value==='all');
-    return section+tile(g,count?ranks.indexOf(g)+1:0);
+  const spotlight=home&&category==='全部游戏'&&$('#device').value==='all';
+  const builtIn=list.filter(g=>g.mode!=='link');
+  const external=list.filter(g=>g.mode==='link');
+  const picks=spotlight?builtIn.slice(0,3):[];
+  $('#spotlight').hidden=!picks.length;
+  $('#picks').innerHTML=picks.map(g=>tile(g,0,true)).join('');
+  const card=g=>tile(g,view==='rank'?ranks.indexOf(g)+1:0);
+  const grid=builtIn.slice(picks.length).map((g,i)=>{
+    const section=view==='china'&&!g.cn&&(i===0||builtIn[i-1].cn)?'<h2 class="subhead">国风与中文精选</h2>':'';
+    return section+card(g);
   }).join('');
+  const links=external.length?'<h2 class="subhead">前往作者网站</h2>'+external.map(card).join(''):'';
+  $('#grid').innerHTML=grid+links;
   $('#empty').hidden=!!list.length;
   $('#empty h2').textContent=({likes:!likes.length&&'还没有收藏，点游戏旁边的爱心试试',recent:!recent.length&&'玩过的游戏会出现在这里'})[view]||'没有符合条件的游戏，换个筛选试试';
 }
@@ -252,7 +259,7 @@ async function share(){
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');if(!el)return;
  if(el.dataset.leave){remember(el.dataset.leave);return}
- if(el.dataset.genre){category=el.dataset.genre;render();$('.chip.chosen').scrollIntoView({block:'nearest',inline:'nearest'});return}
+ if(el.dataset.genre){category=el.dataset.genre;filterChanged();return}
  if(el.hash&&location.hash===el.hash){e.preventDefault();route();return}
  const id=el.dataset.id;
  switch(el.dataset.action){
@@ -309,7 +316,13 @@ $('#search').oninput=()=>{
  render();window.scrollTo(0,0);
 };
 $('#search').onblur=()=>$('#searchBox').classList.remove('open');
-$('#device').onchange=render;
+function filterChanged(){
+ const before=$('.filters').getBoundingClientRect().top;
+ render();
+ window.scrollBy(0,$('.filters').getBoundingClientRect().top-before);
+ $('.chip.chosen').scrollIntoView({block:'nearest',inline:'nearest'});
+}
+$('#device').onchange=filterChanged;
 window.addEventListener('hashchange',route);
 window.addEventListener('keydown',e=>{
  if($('dialog[open]')||e.target.matches('input,select'))return;

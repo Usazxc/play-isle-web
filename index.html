@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-CN" data-release="0.3.0">
+<html lang="zh-CN" data-release="0.4.0" data-assets="784c544581f8">
 <head>
 <link rel="canonical" href="https://usazxc.github.io/play-isle-web/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
 <meta name="description" content="在即玩岛探索国产和海外网页游戏，支持触屏和键鼠，发现喜欢的游戏。">
-<link rel="icon" href="logo.svg?v=f61ec20be07d">
+<link rel="icon" href="logo.svg?v=784c544581f8">
 <title>PlayIsle 即玩岛 · 发现全球好游戏</title>
-<link rel="preload" href="assets/showcase.jpg?v=f61ec20be07d" as="image">
-<link rel="stylesheet" href="style.css?v=f61ec20be07d">
-<script defer src="catalog.js?v=f61ec20be07d"></script><script defer src="games.js?v=f61ec20be07d"></script><script defer src="app.js?v=f61ec20be07d"></script>
+<link rel="preload" href="assets/shots/race.jpg?v=784c544581f8" as="image">
+<link rel="stylesheet" href="style.css?v=784c544581f8">
+<script defer src="catalog.js?v=784c544581f8"></script><script defer src="games.js?v=784c544581f8"></script><script defer src="app.js?v=784c544581f8"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#home" aria-label="即玩岛首页"><img src="logo.svg?v=f61ec20be07d" alt="">PlayIsle</a>
+<a class="brand" href="#home" aria-label="即玩岛首页"><img src="logo.svg?v=784c544581f8" alt="">PlayIsle</a>
 <nav id="nav"></nav>
 <div class="tools">
 <label class="search" id="searchBox"><span data-icon="search"></span><input id="search" placeholder="搜索游戏" aria-label="搜索游戏" maxlength="60" autocomplete="off" type="search"><kbd>/</kbd></label>
@@ -32,12 +32,13 @@
 </section>
 <div class="wrap catalog">
 <div class="pageIntro" hidden><h1 id="pageTitle"></h1><p id="caption"></p></div>
+<section id="spotlight" hidden aria-labelledby="picksTitle"><h2 id="picksTitle">精选 3 款游戏</h2><div class="grid" id="picks"></div></section>
 <div class="filters"><div id="chips" aria-label="游戏类型"></div>
 <label class="device"><span data-icon="devices"></span><span id="deviceLabel">全部设备</span><span data-icon="down"></span>
 <select id="device" aria-label="设备筛选"><option value="all">全部设备</option><option value="mobile">手机可玩</option><option value="desktop">电脑可玩</option><option value="both">双端可玩</option></select></label>
 </div>
 <div id="grid" class="grid"></div>
-<div id="empty" hidden><img src="logo.svg?v=f61ec20be07d" alt=""><h2></h2><button class="primary" data-action="reset">浏览全部游戏</button></div>
+<div id="empty" hidden><img src="logo.svg?v=784c544581f8" alt=""><h2></h2><button class="primary" data-action="reset">浏览全部游戏</button></div>
 </div>
 </main>
 <main id="play" hidden class="wrap"></main>
