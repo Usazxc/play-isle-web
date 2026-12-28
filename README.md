@@ -1,4 +1,4 @@
-# PlayIsle 即玩岛 · H5 v0.12.0
+# PlayIsle 即玩岛 · H5 v0.13.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
@@ -11,7 +11,7 @@ PlayIsle opens in English. Use the globe in the top right to choose from 12 lang
 
 以上两款推荐使用电脑键鼠和支持 WebGL 2 的浏览器。
 
-## 互动地图
+## [创新应用 · Innovative Apps](https://usazxc.github.io/play-isle-web/#apps)
 
 - [Earth Online · 地球在线](https://usazxc.github.io/play-isle-web/#play/earthonline) · 在手机或电脑上转动地球，点选地图标记浏览视频和全球新闻。点击封面打开[公开浏览版](https://usazxc.github.io/earth-online/)。
 

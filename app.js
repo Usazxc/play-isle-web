@@ -37,7 +37,7 @@ const findGame=id=>items.find(g=>g.id===id);
 // Search every language, including after the player switches languages mid-search.
 const searchIndex=new Map(items.map(g=>[g.id,[g.author,...Object.keys(locales).flatMap(lang=>{
   const {name,genre,tag,keywords}=g.texts[lang];
-  return [name,genre,tag,keywords,platform(g,lang)];
+  return [name,genre,tag,keywords,platform(g,lang),g.kind==='app'?locales[lang].apps:''];
 })].join(' ').toLowerCase()]));
 function savedIds(key){
  const ids=read(key);
@@ -73,12 +73,12 @@ function translatePage(){
   for(const button of choices)button.setAttribute('aria-pressed',button.dataset.locale===language);
   $('.brand').setAttribute('aria-label',t('brand')+' · '+t('home'));
   $('.close').setAttribute('aria-label',t('close'));
-  $('.mobileSearch').setAttribute('aria-label',t('search'));
+  $('.mobileSearch').setAttribute('aria-label',t('searchLabel'));
   $('#search').placeholder=t('search');
-  $('#search').setAttribute('aria-label',t('search'));
+  $('#search').setAttribute('aria-label',t('searchLabel'));
   $('.add').setAttribute('aria-label',t('random'));
   if(release)$('#updates').innerHTML=`v${esc(release)} ${esc(t('updates'))} ${icon('open')}`;
-  nav={home:t('home'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
+  nav={home:t('home'),apps:t('apps'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
   desc={rank:t(release?'curated':'weekly'),likes:t('likeHint'),recent:t('recentHint')};
 }
 function showLanguages(open,restoreFocus=false){
@@ -132,8 +132,8 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'12';
-  const description=g.action==='explore'?g.texts[language].genre:t('gameplay');
+  const version=document.documentElement.dataset.assets||'13';
+  const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
@@ -149,6 +149,21 @@ function ranked(){
   const mobileHome=view==='home'&&phone();
   return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||
     (mobileHome?Number(b.device==='both')-Number(a.device==='both'):0));
+}
+function appTile(g){
+  const {name,genre,help}=g.texts[language];
+  return `<article class="card appFeature">
+    <div class="cover">${cover(g)}</div>
+    <div class="appInfo">
+      <div class="appMeta"><span>${esc(genre)}</span> · ${esc(platform(g))} · ${g.author==='Usazxc'?'@':''}${esc(g.author)}</div>
+      <h2>${esc(name)}</h2>
+      <p>${esc(help)}</p>
+      <div class="appActions">
+        <a class="primary" ${official(g)}>${esc(t(g.action))}${icon('open')}</a>
+        <div class="react">${heart(g)}${vote(g)}</div>
+      </div>
+    </div>
+  </article>`;
 }
 function tile(g,n){
   const {name,genre,help}=g.texts[language];
@@ -183,21 +198,26 @@ function vote(g,card=true){
 }
 function filter(){
   const term=query();
-  let list=ranked().filter(g=>searchIndex.get(g.id).includes(term));
+  const all=ranked();
+  if(term)return all.filter(g=>searchIndex.get(g.id).includes(term));
+  if(view==='home'||view==='apps')return all.filter(g=>g.kind===(view==='apps'?'app':'game'));
+  let list=all;
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
   return list;
 }
 function render(){
   document.title=active?active.texts[language].name+' · '+t('brand'):t('brand')+' · '+nav[view];
-  $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}" class="${view===k?'current':''}">${n}</a>`).join('');
+  $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}"${view===k&&!query()?' class="current" aria-current="page"':''}>${esc(n)}</a>`).join('');
   if(active)return;
   const list=filter(),home=view==='home'&&!query();
   $('.hero').hidden=!home;$('.pageIntro').hidden=home;
   $('#pageTitle').textContent=query()?t('results'):nav[view];
   const count=t(list.length===1?'one':'count').replace('{n}',list.length);
   $('#caption').textContent=query()?`“${$('#search').value}” · ${count}`:desc[view]||'';
-  $('#grid').innerHTML=list.map((g,i)=>tile(g,view==='rank'?i+1:0)).join('');
+  $('#caption').hidden=!$('#caption').textContent;
+  $('#grid').innerHTML=view==='apps'&&!query()?list.map(appTile).join(''):
+    list.map((g,i)=>tile(g,view==='rank'?i+1:0)).join('');
   $('#empty').hidden=!!list.length;
   $('#empty h2').textContent=({
     likes:!likes.length&&t('noLikes'),
@@ -223,9 +243,10 @@ function renderPlayerText(){
   }else{
     stage.innerHTML=`<div class="warning"><h2>${t('best')}</h2><p>${t('desktopHint')}</p>${original}</div>`;
   }
-  $('.toolbar').innerHTML=`<p><strong>${t('how')}</strong>${esc(help)}</p><div class="playActions">
+  $('.toolbar').innerHTML=`<p><strong>${t(g.kind==='app'?'howApp':'how')}</strong>${esc(help)}</p><div class="playActions">
     ${frame?original+`<button class="action" data-action="restart">${icon('restart')}${t('restart')}</button><button class="action" data-action="full">${icon('full')}${t('fullscreen')}</button>`:''}
-    <button class="primary" data-action="next">${t('next')}${icon('next')}</button></div>`;
+    ${g.kind==='app'?`<a class="primary" href="#apps">${t('apps')}${icon('next')}</a>`:
+      `<button class="primary" data-action="next">${t('next')}${icon('next')}</button>`}</div>`;
   buttons();
 }
 function launch(g){
@@ -249,7 +270,10 @@ function route(){
  active=null;
  $('#play').innerHTML='';$('#play').hidden=!game;$('#shelf').hidden=!!game;
  document.body.classList.toggle('playing',!!game);
- if(game){launch(game);window.scrollTo(0,0);return}
+ if(game){
+   if(!query()&&(view==='home'||view==='apps'))view=game.kind==='app'?'apps':'home';
+   launch(game);window.scrollTo(0,0);return
+ }
  const next=Object.keys(nav).includes(hash)?hash:'home';
  if(hash&&next!==hash)history.replaceState(null,'','#home');
  if(next!==view||!returning){reset();lastTop=0}
@@ -260,7 +284,7 @@ function go(target){
  if(location.hash==='#'+target)route();else location.hash=target;
 }
 function randomGame(){
- const rest=items.filter(g=>g!==active);
+ const rest=items.filter(g=>g.kind==='game'&&g!==active);
  const mobile=phone()?rest.filter(g=>g.device==='both'):[];
  const pool=mobile.length?mobile:rest;
  if(!pool.length)return;
@@ -336,7 +360,7 @@ document.addEventListener('click',e=>{
  }
 });
 $('#search').oninput=()=>{
- if(active||view!=='home'){
+ if(active||(view!=='home'&&view!=='apps')){
    const val=$('#search').value;history.replaceState(null,'','#home');route();$('#search').value=val;
  }
  render();window.scrollTo(0,0);

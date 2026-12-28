@@ -24,7 +24,7 @@ svg{width:1.25em;height:1.25em;display:block;flex:none}
 .bar{height:78px;gap:clamp(35px,4vw,60px)}
 .brand{font:850 26px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-1.25px;gap:10px;color:#fff;-webkit-text-stroke:.4px}
 .brand img{width:35px;height:35px}
-nav{height:100%;gap:clamp(22px,2.4vw,35px)}
+nav{height:100%;gap:clamp(16px,1.65vw,24px)}
 nav a{height:100%;color:#ababab;font-size:14px;font-weight:550;position:relative}
 nav .current,nav a:hover{color:#fff}
 nav .current:after{content:"";height:2px;position:absolute;width:20px;bottom:13px;background:var(--gold);border-radius:2px}
@@ -107,6 +107,21 @@ i{display:inline-block;width:3px;height:3px;border-radius:50%;background:#777;ve
 .card .vote:hover,.card .voted{border-color:var(--gold)}
 .card .react{gap:14px;margin-bottom:-2px}
 .card .heart{font-size:17px}
+.appFeature{grid-column:1/-1;display:grid;grid-template-columns:56% minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.appInfo{min-width:0}
+.appMeta{font-size:14px;color:var(--soft);word-spacing:2px}
+.appMeta span{font-weight:650;color:var(--gold)}
+.appInfo h2{font-size:clamp(28px,3vw,40px);line-height:1.2;letter-spacing:-.03em;margin:12px 0}
+.appInfo p{color:#c3c3c3;line-height:1.7;text-wrap:pretty}
+.appActions{display:flex;align-items:center;gap:22px;margin-top:24px}
+.appActions .primary{min-height:44px;height:auto;font-size:16px;gap:10px;line-height:1.25;white-space:normal;text-align:center;text-wrap:balance}
+.appActions .primary svg{width:16px;height:16px}
+.appActions .primary:after{content:"";position:absolute;inset:0;z-index:1}
+.appFeature:has(.primary:is(:hover,:focus-visible)) .art{transform:scale(1.025)}
+@media(min-width:751px) and (max-width:860px){
+  .appActions .primary{padding:0 12px;font-size:14px}
+  .appInfo .appActions{gap:10px}
+}
 footer a:hover{color:var(--gold)}
 @media(max-width:420px){footer.wrap{font-size:12px;gap:8px;flex-wrap:wrap}}
 #empty{text-align:center;padding:60px 0 100px}
@@ -156,6 +171,9 @@ iframe{width:100%;height:100%;border:0;display:block}
   .add{padding:0 12px}
 }
 @media(max-width:980px){
+  .appFeature{grid-template-columns:50% minmax(0,1fr);gap:26px}
+  .appInfo p{font-size:14px}
+  .appActions{margin-top:16px;gap:16px}
   .search{display:none}.mobileSearch{display:flex}
   .search.open{display:flex;position:absolute;z-index:5;background:#232323;width:93%;left:3.5%;top:66px;height:48px;box-shadow:0 8px 24px #0007}
   .search.open input{width:100%;font-size:16px}
@@ -167,6 +185,11 @@ iframe{width:100%;height:100%;border:0;display:block}
   .device{margin-left:10px}.device:before{left:-11px}
 }
 @media(max-width:750px){
+  .appFeature{grid-template-columns:minmax(0,1fr);gap:20px;max-width:550px;margin:auto;width:100%}
+  .appMeta{font-size:13px}
+  .appInfo h2{font-size:24px;margin:8px 0}
+  .appActions{justify-content:space-between;gap:10px;margin-top:20px}
+  .appActions .primary{font-size:15px;padding:0 14px}
   .wrap{width:92%}
   .bar{height:auto;gap:0;flex-wrap:wrap;padding-top:12px}
   .brand{font-size:23px;gap:8px}
@@ -228,6 +251,7 @@ iframe{width:100%;height:100%;border:0;display:block}
 .pageIntro{padding-bottom:24px}
 @media(max-width:750px){
   .hero{padding:27px 10px 4px}
+  .pageIntro:has(#caption:empty){padding-bottom:8px}
   .hero p{margin-bottom:13px}
   .card .row{padding-top:10px}
   nav{justify-content:space-between}
@@ -257,24 +281,33 @@ iframe{width:100%;height:100%;border:0;display:block}
 .playHead .meta h2{line-height:1.22}
 .playHead .meta span{max-width:235px}
 html:not(:lang(zh)) .hero h1{font-weight:820;letter-spacing:-.04em;-webkit-text-stroke:0}
-@media(max-width:1150px){
+@media(max-width:1220px){
   .bar{gap:18px}.tools{gap:9px}nav{gap:15px}
   .playHead .meta span{display:none}
 }
-@media(min-width:751px) and (max-width:890px){
+@media(min-width:751px) and (max-width:1050px){
   .bar{gap:13px}nav{gap:12px}nav a{font-size:13px}
   .add [data-icon]{display:none}
+}
+@media(min-width:751px) and (max-width:860px){
+  .bar{height:auto;gap:0;flex-wrap:wrap;padding-top:14px}
+  nav{order:3;height:50px;width:100%;justify-content:space-between}
+  nav a{font-size:14px}
+  nav .current:after{bottom:2px}
+  .search.open{top:10px;width:calc(93% - 100px)}
 }
 @media(max-width:750px){
   .bar{gap:0}.tools{gap:8px}
   .language{width:64px;min-width:0;gap:4px;padding:0 6px}
   .language [data-icon=down]{display:none}
   .search.open{width:calc(92% - 74px)}
-  nav{gap:6px}nav a{white-space:normal;text-align:center;line-height:1.15}
+  nav{gap:8px}nav a{white-space:normal;text-align:center;line-height:1.2;word-break:keep-all;text-wrap:balance}
   .toolbar .playActions{max-width:none;justify-content:center}
   .toolbar p{overflow-wrap:anywhere}
 }
 @media(max-width:419px){
+  nav a{font-size:13px}
+  :lang(zh) nav a{font-size:14px}
   .languageMenu{padding:9px}
   #languageChoices button{font-size:13px;padding:6px 8px}
   #languageChoices svg{display:none}
@@ -288,10 +321,17 @@ html:not(:lang(zh)) .hero h1{font-weight:820;letter-spacing:-.04em;-webkit-text-
   .languageMenu{width:92vw}
   #languageChoices button{font-size:12px}
   .add{font-size:12px}
+  nav{gap:5px}
   nav a{font-size:12px}
+  :lang(zh) nav a{font-size:13px}
   .card .pin{font-size:12px}
 }
+@media(max-width:370px){
+  .appActions .primary{padding:0 10px;font-size:14px;gap:6px}
+  .appActions{gap:6px}
+}
 @media(max-width:340px){
+  .appActions .primary svg{display:none}
   .language{width:39px}
   #languageCode{display:none}
 }
