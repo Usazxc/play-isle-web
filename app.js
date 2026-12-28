@@ -44,7 +44,8 @@ function savedIds(key){
  return Array.isArray(ids)?[...new Set(ids.filter(findGame))]:[];
 }
 let likes=savedIds('likes'),recent=savedIds('recent'),votes={},mine=[],online=false,lan='';
-let view='home',active=null,lastTop=0,task=0;
+const landing='apps';
+let view=landing,active=null,lastTop=0,task=0;
 const phone=()=>matchMedia('(pointer:coarse) and (max-width:1100px), (max-width:740px)').matches;
 const notify=t=>{clearTimeout(task);$('#toast').textContent=t;$('#toast').hidden=false;task=setTimeout(()=>$('#toast').hidden=true,2500)};
 const local=location.protocol==='file:';
@@ -71,14 +72,14 @@ function translatePage(){
   switcher.title=t('language')+' · '+t('label');
   switcher.setAttribute('aria-label',switcher.title);
   for(const button of choices)button.setAttribute('aria-pressed',button.dataset.locale===language);
-  $('.brand').setAttribute('aria-label',t('brand'));
+  $('.brand').setAttribute('aria-label',t('brand')+' · '+t(landing));
   $('.close').setAttribute('aria-label',t('close'));
   $('.mobileSearch').setAttribute('aria-label',t('searchLabel'));
   $('#search').placeholder=t('search');
   $('#search').setAttribute('aria-label',t('searchLabel'));
   $('.add').setAttribute('aria-label',t('random'));
   if(release)$('#updates').innerHTML=`v${esc(release)} ${esc(t('updates'))} ${icon('open')}`;
-  nav={games:t('home'),apps:t('apps'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
+  nav={apps:t('apps'),games:t('home'),likes:t('likes'),recent:t('recent'),rank:t(release?'picks':'rank')};
   desc={rank:t(release?'curated':'weekly'),likes:t('likeHint'),recent:t('recentHint')};
 }
 function showLanguages(open,restoreFocus=false){
@@ -132,7 +133,7 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'14';
+  const version=document.documentElement.dataset.assets||'15';
   const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
@@ -146,9 +147,9 @@ function badge(n){
   return `<span aria-label="${t('place').replace('{n}',n)}" class="rank medal-${n}">${twig}<b>${n}</b>${twig}</span>`;
 }
 function ranked(){
-  const mobileHome=(view==='home'||view==='games')&&phone();
+  const mobileGames=view==='games'&&phone();
   return [...items].sort((a,b)=>weekly(b.id)-weekly(a.id)||
-    (mobileHome?Number(b.device==='both')-Number(a.device==='both'):0));
+    (mobileGames?Number(b.device==='both')-Number(a.device==='both'):0));
 }
 function appTile(g){
   const {name,genre,help}=g.texts[language];
@@ -196,10 +197,11 @@ function vote(g,card=true){
  const label=on?t('unvote'):t('vote');
  return toggle('vote',g,card?'vote':'action',on,'up',label,card?weekly(g.id):`<span>${t('vote')}</span>${weekly(g.id)}`);
 }
-function filter(all){
+function filter(){
+  const all=ranked();
   const term=query();
   if(term)return all.filter(g=>searchIndex.get(g.id).includes(term));
-  if(view==='home'||view==='games')return all.filter(g=>g.kind==='game');
+  if(view==='games')return all.filter(g=>g.kind==='game');
   if(view==='apps')return all.filter(g=>g.kind==='app');
   let list=all;
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
@@ -207,19 +209,13 @@ function filter(all){
   return list;
 }
 function render(){
-  const home=view==='home'&&!query(),games=view==='games'&&!query();
-  const title=query()?t('results'):home?nav.apps+' · '+nav.games:nav[view];
+  const games=view==='games'&&!query();
+  const title=query()?t('results'):nav[view];
   document.title=active?active.texts[language].name+' · '+t('brand'):t('brand')+' · '+title;
-  if(home&&!active)$('.brand').setAttribute('aria-current','page');
-  else $('.brand').removeAttribute('aria-current');
   $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}"${view===k&&!query()?' class="current" aria-current="page"':''}>${esc(n)}</a>`).join('');
   if(active)return;
-  const all=ranked(),list=filter(all);
-  const featured=home&&all.find(g=>g.kind==='app');
-  $('#homeApps').hidden=!featured;
-  $('#featuredApp').innerHTML=featured?appTile(featured):'';
-  $('#gamesHeading').hidden=!home;
-  $('.hero').hidden=!games;$('.pageIntro').hidden=home||games;
+  const list=filter();
+  $('.hero').hidden=!games;$('.pageIntro').hidden=games;
   $('#pageTitle').textContent=title;
   const count=t(list.length===1?'one':'count').replace('{n}',list.length);
   $('#caption').textContent=query()?`“${$('#search').value}” · ${count}`:desc[view]||'';
@@ -279,12 +275,11 @@ function route(){
  $('#play').innerHTML='';$('#play').hidden=!game;$('#shelf').hidden=!!game;
  document.body.classList.toggle('playing',!!game);
  if(game){
-   if(!query()&&game.kind==='app'&&(view==='home'||view==='games'))view='apps';
-   if(!query()&&game.kind==='game'&&view==='apps')view='games';
+   if(!query()&&(view==='games'||view==='apps'))view=game.kind==='app'?'apps':'games';
    launch(game);window.scrollTo(0,0);return
  }
- const next=Object.hasOwn(nav,hash)?hash:'home';
- if(hash&&next!==hash)history.replaceState(null,'','#home');
+ const next=Object.hasOwn(nav,hash)?hash:landing;
+ if(hash&&next!==hash)history.replaceState(null,'','#'+landing);
  if(next!==view||!returning){reset();lastTop=0}
  view=next;render();window.scrollTo(0,lastTop);
 }
@@ -369,8 +364,8 @@ document.addEventListener('click',e=>{
  }
 });
 $('#search').oninput=()=>{
- if(active||!['home','games','apps'].includes(view)){
-   const val=$('#search').value;history.replaceState(null,'','#home');route();$('#search').value=val;
+ if(active||!['games','apps'].includes(view)){
+   const val=$('#search').value;history.replaceState(null,'','#'+landing);route();$('#search').value=val;
  }
  render();window.scrollTo(0,0);
 };
