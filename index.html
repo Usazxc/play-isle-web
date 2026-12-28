@@ -1,69 +1,43 @@
 <!doctype html>
-<html lang="zh-CN" data-release="0.5.0" data-assets="927294b638d0">
+<html lang="zh-CN" data-release="0.6.0" data-assets="31152869d23c">
 <head>
 <link rel="canonical" href="https://usazxc.github.io/play-isle-web/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
-<meta name="description" content="在即玩岛探索国产和海外网页游戏，支持触屏和键鼠，发现喜欢的游戏。">
-<link rel="icon" href="logo.svg?v=927294b638d0">
-<title>PlayIsle 即玩岛 · 发现全球好游戏</title>
-<link rel="preload" href="assets/shots/race.jpg?v=927294b638d0" as="image">
-<link rel="stylesheet" href="style.css?v=927294b638d0">
-<script defer src="catalog.js?v=927294b638d0"></script><script defer src="games.js?v=927294b638d0"></script><script defer src="app.js?v=927294b638d0"></script>
+<meta name="description" content="在即玩岛体验 Usazxc 的两款原创网页游戏《破浪突击》和《Beyond Earth》，推荐使用电脑键鼠。">
+<link rel="icon" href="logo.svg?v=31152869d23c">
+<title>PlayIsle 即玩岛 · 原创游戏</title>
+<link rel="preload" href="assets/shots/breakwater.jpg?v=31152869d23c" as="image">
+<link rel="stylesheet" href="style.css?v=31152869d23c">
+<script defer src="catalog.js?v=31152869d23c"></script><script defer src="app.js?v=31152869d23c"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#home" aria-label="即玩岛首页"><img src="logo.svg?v=927294b638d0" alt="">PlayIsle</a>
+<a class="brand" href="#home" aria-label="即玩岛首页"><img src="logo.svg?v=31152869d23c" alt="">PlayIsle</a>
 <nav id="nav"></nav>
 <div class="tools">
 <label class="search" id="searchBox"><span data-icon="search"></span><input id="search" placeholder="搜索游戏" aria-label="搜索游戏" maxlength="60" autocomplete="off" type="search"><kbd>/</kbd></label>
 <button class="icon mobileSearch" aria-label="搜索" data-action="search" data-icon="search"></button>
-<button class="icon history" title="最近玩过" aria-label="最近玩过" data-action="recent" data-icon="clock"></button>
-<button class="primary add" data-action="submit"><span data-icon="plus"></span>提交游戏</button>
+<button class="primary add" data-action="random"><span data-icon="play"></span>随机玩一款</button>
 </div>
 </div></header>
 <main id="shelf">
 <section class="hero">
-<h1>发现全球好游戏<span aria-hidden="true"></span></h1>
-<p>手机、电脑打开即玩，从国风武侠到深空探索。</p>
-<button class="primary random" data-action="random"><span data-icon="play"></span>随机玩一款</button>
-<a class="contest" href="#rank"><span data-icon="cup"></span><strong>精选榜单</strong><i></i><span id="countdown"></span><span data-icon="arrow"></span></a>
+<h1>原创游戏<span aria-hidden="true"></span></h1>
+<p>从海港突围，或是从地球出发探索深空。</p>
 </section>
 <div class="wrap catalog">
 <div class="pageIntro" hidden><h1 id="pageTitle"></h1><p id="caption"></p></div>
-<section id="spotlight" hidden aria-labelledby="picksTitle"><h2 id="picksTitle">精选 3 款游戏</h2><div class="grid" id="picks"></div></section>
-<div class="filters"><div id="chips" aria-label="游戏类型"></div>
-<label class="device"><span data-icon="devices"></span><span id="deviceLabel">全部设备</span><span data-icon="down"></span>
-<select id="device" aria-label="设备筛选"><option value="all">全部设备</option><option value="mobile">手机可玩</option><option value="desktop">电脑可玩</option><option value="both">双端可玩</option></select></label>
-</div>
 <div id="grid" class="grid"></div>
-<div id="empty" hidden><img src="logo.svg?v=927294b638d0" alt=""><h2></h2><button class="primary" data-action="reset">浏览全部游戏</button></div>
+<div id="empty" hidden><img src="logo.svg?v=31152869d23c" alt=""><h2></h2><button class="primary" data-action="reset">浏览全部游戏</button></div>
 </div>
 </main>
 <main id="play" hidden class="wrap"></main>
-<footer class="wrap"><span>即玩岛 · PlayIsle</span><button data-action="about">关于收录</button></footer>
-<dialog id="submit" aria-labelledby="submitTitle">
-<button class="close icon" data-action="dismiss" data-icon="x" aria-label="关闭"></button>
-<h2 id="submitTitle">提交游戏</h2><p>欢迎国内外开发者提交浏览器里就能玩的游戏。审核通过后收录。</p>
-<form id="pitch">
-<label>游戏名称<input name="name" required maxlength="36" placeholder="你的游戏叫什么？"></label>
-<label>游戏网址<input name="url" required type="url" maxlength="500" placeholder="https://" pattern="https://.+" title="请填写公开的 HTTPS 游戏地址"></label>
-<label>作者或团队<input name="author" required maxlength="36" placeholder="将展示在游戏页"></label>
-<div class="two"><label>游戏类型<select name="genre" id="genre"></select></label>
-<label>支持设备<select name="device"><option value="both">手机和电脑</option><option value="mobile">仅手机</option><option value="desktop">仅电脑</option></select></label></div>
-<label>玩法简介<input name="help" required maxlength="100" placeholder="简单说明目标和操作方法"></label>
-<label class="check"><input type="checkbox" name="cn">国内开发者作品，申请加入国产专区</label>
-<label class="check"><input type="checkbox" name="consent" required>我有权提交本作品，链接公开且不含私密信息</label>
-<div id="formmsg" role="alert"></div>
-<button class="primary send" type="submit">提交审核</button>
-</form>
-</dialog>
+<footer class="wrap"><span>即玩岛 · PlayIsle</span><button data-action="about">关于本站</button></footer>
 <dialog id="about"><button class="close icon" data-action="dismiss" data-icon="x" aria-label="关闭"></button>
-<h2>关于收录</h2><p>即玩岛收录无需安装的网页游戏。原创小游戏在站内运行，其他作品通过授权页面或作者网站打开。部分游戏需要键鼠或较好的显卡。</p>
-<p>GitHub 专区提供代码仓库和相关 X 原帖。中文合集由 <a href="https://github.com/cholf5/minigames" target="_blank" rel="noopener noreferrer">Mini Games Collection</a> 提供，实机预览来自其项目文档，<a href="https://github.com/cholf5/minigames/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">查看 MIT 许可</a>。外部试玩页由各作者或赛事方维护。</p>
-<p>国产专区按团队资料归类。提交后由站长核对作品归属、访问方式与设备适配，再决定是否上架。只提交公开游戏链接，请勿填写账号或密钥。</p>
-<p>投票每周一按北京时间重新统计。收藏、最近玩过和个人纪录保存在此浏览器。清除浏览器数据会重置本机记录。</p>
-<button class="primary" data-action="submit">提交我的游戏</button></dialog>
+<h2>关于即玩岛</h2><p>这里展示 Usazxc 的两款原创游戏。建议使用支持 WebGL 2 的电脑浏览器和键鼠，点击封面即可进入游戏页。</p>
+<p>收藏和最近玩过保存在当前浏览器。打开独立游戏页也可以继续游玩。</p>
+</dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
