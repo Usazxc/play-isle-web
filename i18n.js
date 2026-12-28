@@ -87,7 +87,11 @@ const locales = {
     "help_saltyknuckles": "Pick one of three fighters and battle your way across the docks on a rainy night. Play solo or team up with a friend.",
     "help_asteroid": "Mine asteroids and haul cargo while dodging patrols. Use touch controls, a keyboard or a gamepad. The first load may take a while.",
     "help_theogony": "Gather resources, build a settlement and reshape the islands of Hauvelo with spells. In a desktop browser with hardware WebGPU support, select Play, then Start match. The first match may take a while to load.",
-    "help_baller": "Pick a camera view, then select Done in the locker room. Choose Play, select your teams and press Start Match. On mobile, turn your phone sideways. On desktop, use a mouse and keyboard or a gamepad."
+    "help_baller": "Pick a camera view, then select Done in the locker room. Choose Play, select your teams and press Start Match. On mobile, turn your phone sideways. On desktop, use a mouse and keyboard or a gamepad.",
+    "interactiveMap": "Interactive map",
+    "worldNews": "World news",
+    "explore": "Explore Earth",
+    "help_earthonline": "Drag the globe and select a colored marker to watch a video. Turn on World News and select a gold country label to read local stories. The map is in Chinese."
   },
   "zh": {
     "lang": "zh-CN",
@@ -175,7 +179,11 @@ const locales = {
     "help_saltyknuckles": "从三名角色中选一位，在雨夜的码头一路突围。可以单人闯关，也可以两人并肩作战。",
     "help_asteroid": "驾驶飞船穿过小行星带，采矿、运货，躲避巡逻队。首次加载需要一点时间，支持触屏、键盘和手柄。",
     "help_theogony": "在 Hauvelo 群岛指挥族人采集、建造，施展法术改变地形。用支持硬件 WebGPU 的电脑浏览器打开官网，点击 Play，再选 Start match。首次开局加载较久。",
-    "help_baller": "首次进入先选视角，在更衣室点击 Done。主菜单选 Play，挑好球队后点击 Start Match 开球。手机建议横屏，电脑支持键鼠和手柄。"
+    "help_baller": "首次进入先选视角，在更衣室点击 Done。主菜单选 Play，挑好球队后点击 Start Match 开球。手机建议横屏，电脑支持键鼠和手柄。",
+    "interactiveMap": "互动地图",
+    "worldNews": "全球新闻",
+    "explore": "探索地球",
+    "help_earthonline": "拖动地球，点击彩色标记查看视频。打开「全球新闻」，再点金色国家标签阅读当地报道。"
   },
   "tw": {
     "lang": "zh-TW",
@@ -263,7 +271,11 @@ const locales = {
     "help_saltyknuckles": "從三名角色中選一位，在雨夜的碼頭一路突圍。可以單人闖關，也能與朋友並肩作戰。",
     "help_asteroid": "穿越小行星帶，採礦、運貨並避開巡邏隊。支援觸控、鍵盤和手把，首次載入需要一些時間。",
     "help_theogony": "在 Hauvelo 群島採集、建造並施法改變地形。請使用支援硬體 WebGPU 的電腦瀏覽器，選擇 Play 再按 Start match。首次載入較久。",
-    "help_baller": "選好視角後，在更衣室按 Done。選擇 Play、挑選球隊，再按 Start Match 開球。手機建議橫向遊玩，電腦支援鍵鼠和手把。"
+    "help_baller": "選好視角後，在更衣室按 Done。選擇 Play、挑選球隊，再按 Start Match 開球。手機建議橫向遊玩，電腦支援鍵鼠和手把。",
+    "interactiveMap": "互動地圖",
+    "worldNews": "全球新聞",
+    "explore": "探索地球",
+    "help_earthonline": "拖曳地球，點選彩色標記觀看影片。開啟「全球新聞」，再點選金色國家標籤閱讀當地報導。"
   },
   "ko": {
     "lang": "ko",
@@ -351,7 +363,11 @@ const locales = {
     "help_saltyknuckles": "세 명 중 한 명을 골라 비 내리는 밤의 부두를 돌파하세요. 혼자서도 친구와 함께도 즐길 수 있습니다.",
     "help_asteroid": "소행성에서 광물을 캐고 순찰대를 피해 화물을 운반하세요. 터치, 키보드, 게임패드를 지원하며 첫 로딩은 시간이 걸릴 수 있습니다.",
     "help_theogony": "Hauvelo 섬에서 자원을 모으고 마을을 세우며 주문으로 지형을 바꾸세요. 하드웨어 WebGPU를 지원하는 PC 브라우저에서 Play, Start match 순서로 선택하세요. 첫 로딩은 오래 걸릴 수 있습니다.",
-    "help_baller": "시점을 고르고 라커룸에서 Done을 누르세요. Play에서 팀을 고른 뒤 Start Match를 누르세요. 모바일은 가로 화면을 권장하며 PC는 키보드와 마우스 또는 게임패드를 지원합니다."
+    "help_baller": "시점을 고르고 라커룸에서 Done을 누르세요. Play에서 팀을 고른 뒤 Start Match를 누르세요. 모바일은 가로 화면을 권장하며 PC는 키보드와 마우스 또는 게임패드를 지원합니다.",
+    "interactiveMap": "인터랙티브 지도",
+    "worldNews": "세계 뉴스",
+    "explore": "지구 탐험",
+    "help_earthonline": "지구본을 드래그하고 색깔이 있는 표시를 눌러 동영상을 보세요. 全球新闻(세계 뉴스)을 켜고 금색 국가 이름을 누르면 현지 기사를 읽을 수 있습니다. 지도는 중국어로 제공됩니다."
   },
   "ja": {
     "lang": "ja",
@@ -439,7 +455,11 @@ const locales = {
     "help_saltyknuckles": "3人の中から1人を選び、雨の夜の埠頭を戦い抜こう。1人でも友達と2人でも遊べます。",
     "help_asteroid": "小惑星を採掘し、巡回部隊を避けて貨物を運びます。タッチ、キーボード、ゲームパッドに対応。初回の読み込みには時間がかかります。",
     "help_theogony": "Hauvelo 諸島で資源を集め、集落を築き、魔法で地形を変えましょう。WebGPU 対応の PC で Play、Start match の順に選びます。初回は読み込みに時間がかかります。",
-    "help_baller": "視点を選び、ロッカールームで Done を押します。Play からチームを選び Start Match でキックオフ。スマホは横画面、PC はキーボードとマウスかゲームパッドがおすすめです。"
+    "help_baller": "視点を選び、ロッカールームで Done を押します。Play からチームを選び Start Match でキックオフ。スマホは横画面、PC はキーボードとマウスかゲームパッドがおすすめです。",
+    "interactiveMap": "地球儀",
+    "worldNews": "世界のニュース",
+    "explore": "地球を探索",
+    "help_earthonline": "地球儀をドラッグし、色付きのマーカーを選んで動画を見ましょう。「全球新闻」（世界のニュース）をオンにして金色の国名を選ぶと、現地の記事を読めます。地図は中国語表示です。"
   },
   "th": {
     "lang": "th",
@@ -527,7 +547,11 @@ const locales = {
     "help_saltyknuckles": "เลือกนักสู้หนึ่งในสามคนแล้วฝ่าท่าเรือในคืนฝนตก เล่นคนเดียวหรือร่วมมือกับเพื่อนก็ได้",
     "help_asteroid": "ขุดแร่บนดาวเคราะห์น้อย ขนสินค้าและหลบหน่วยลาดตระเวน ใช้จอสัมผัส คีย์บอร์ด หรือจอยเกมได้ การโหลดครั้งแรกอาจใช้เวลา",
     "help_theogony": "เก็บทรัพยากร สร้างหมู่บ้าน และใช้เวทมนตร์เปลี่ยนภูมิประเทศบนหมู่เกาะ Hauvelo ใช้เบราว์เซอร์บนพีซีที่รองรับ WebGPU เลือก Play แล้วกด Start match ครั้งแรกอาจโหลดนาน",
-    "help_baller": "เลือกมุมกล้องแล้วกด Done ในห้องแต่งตัว เลือก Play เลือกทีม แล้วกด Start Match แนะนำให้เล่นมือถือแนวนอน บนพีซีใช้เมาส์กับคีย์บอร์ดหรือจอยเกมได้"
+    "help_baller": "เลือกมุมกล้องแล้วกด Done ในห้องแต่งตัว เลือก Play เลือกทีม แล้วกด Start Match แนะนำให้เล่นมือถือแนวนอน บนพีซีใช้เมาส์กับคีย์บอร์ดหรือจอยเกมได้",
+    "interactiveMap": "แผนที่โต้ตอบ",
+    "worldNews": "ข่าวทั่วโลก",
+    "explore": "สำรวจโลก",
+    "help_earthonline": "ลากเพื่อหมุนลูกโลก แตะหมุดสีเพื่อดูวิดีโอ เปิด 全球新闻 (ข่าวทั่วโลก) แล้วแตะชื่อประเทศสีทองเพื่ออ่านข่าวท้องถิ่น แผนที่ใช้ภาษาจีน"
   },
   "vi": {
     "lang": "vi",
@@ -615,7 +639,11 @@ const locales = {
     "help_saltyknuckles": "Chọn một trong ba đấu sĩ và chiến đấu qua bến cảng trong đêm mưa. Chơi một mình hoặc cùng bạn bè.",
     "help_asteroid": "Khai thác tiểu hành tinh, vận chuyển hàng và né đội tuần tra. Dùng cảm ứng, bàn phím hoặc tay cầm. Lần tải đầu có thể hơi lâu.",
     "help_theogony": "Thu thập tài nguyên, xây làng và dùng phép thay đổi địa hình trên quần đảo Hauvelo. Trên máy tính hỗ trợ WebGPU, chọn Play rồi Start match. Lần đầu có thể tải lâu.",
-    "help_baller": "Chọn góc nhìn, nhấn Done trong phòng thay đồ rồi chọn Play. Chọn đội và nhấn Start Match. Xoay ngang điện thoại hoặc dùng chuột và bàn phím hay tay cầm trên PC."
+    "help_baller": "Chọn góc nhìn, nhấn Done trong phòng thay đồ rồi chọn Play. Chọn đội và nhấn Start Match. Xoay ngang điện thoại hoặc dùng chuột và bàn phím hay tay cầm trên PC.",
+    "interactiveMap": "Bản đồ tương tác",
+    "worldNews": "Tin thế giới",
+    "explore": "Khám phá Trái Đất",
+    "help_earthonline": "Kéo để xoay địa cầu và chọn dấu màu để xem video. Bật 全球新闻 (Tin thế giới) rồi chọn tên quốc gia màu vàng để đọc tin địa phương. Bản đồ dùng tiếng Trung."
   },
   "id": {
     "lang": "id",
@@ -703,7 +731,11 @@ const locales = {
     "help_saltyknuckles": "Pilih satu dari tiga petarung dan terobos dermaga di malam hujan. Main sendiri atau bersama teman.",
     "help_asteroid": "Tambang asteroid dan angkut kargo sambil menghindari patroli. Gunakan layar sentuh, keyboard, atau gamepad. Pemuatan awal bisa agak lama.",
     "help_theogony": "Kumpulkan sumber daya, bangun desa, dan ubah medan dengan sihir di Kepulauan Hauvelo. Di PC yang mendukung WebGPU, pilih Play lalu Start match. Pertama kali bisa agak lama.",
-    "help_baller": "Pilih sudut kamera lalu tekan Done di ruang ganti. Pilih Play, tentukan tim, lalu tekan Start Match. Mainkan dalam posisi mendatar di HP atau gunakan mouse dan keyboard atau gamepad di PC."
+    "help_baller": "Pilih sudut kamera lalu tekan Done di ruang ganti. Pilih Play, tentukan tim, lalu tekan Start Match. Mainkan dalam posisi mendatar di HP atau gunakan mouse dan keyboard atau gamepad di PC.",
+    "interactiveMap": "Peta interaktif",
+    "worldNews": "Berita dunia",
+    "explore": "Jelajahi Bumi",
+    "help_earthonline": "Geser bola dunia dan pilih penanda berwarna untuk menonton video. Aktifkan 全球新闻 (Berita dunia), lalu pilih nama negara berwarna emas untuk membaca berita lokal. Peta ini berbahasa Mandarin."
   },
   "es": {
     "lang": "es",
@@ -791,7 +823,11 @@ const locales = {
     "help_saltyknuckles": "Elige entre tres luchadores y ábrete paso por los muelles en una noche de lluvia. Juega solo o con un amigo.",
     "help_asteroid": "Extrae minerales de los asteroides y transporta carga evitando las patrullas. Usa la pantalla táctil, el teclado o un mando. La primera carga puede tardar.",
     "help_theogony": "Reúne recursos, construye un poblado y usa hechizos para transformar las islas de Hauvelo. En un PC con WebGPU elige Play y luego Start match. La primera carga puede tardar.",
-    "help_baller": "Elige la cámara y pulsa Done en el vestuario. Selecciona Play, elige los equipos y pulsa Start Match. Gira el móvil en horizontal. En PC usa teclado y ratón o mando."
+    "help_baller": "Elige la cámara y pulsa Done en el vestuario. Selecciona Play, elige los equipos y pulsa Start Match. Gira el móvil en horizontal. En PC usa teclado y ratón o mando.",
+    "interactiveMap": "Mapa interactivo",
+    "worldNews": "Noticias del mundo",
+    "explore": "Explorar la Tierra",
+    "help_earthonline": "Arrastra el globo y elige un marcador de color para ver un vídeo. Activa 全球新闻 (Noticias del mundo) y pulsa el nombre de un país en dorado para leer noticias locales. El mapa está en chino."
   },
   "pt": {
     "lang": "pt-BR",
@@ -879,7 +915,11 @@ const locales = {
     "help_saltyknuckles": "Escolha um dos três lutadores e avance pelo cais em uma noite chuvosa. Jogue sozinho ou com um amigo.",
     "help_asteroid": "Minere asteroides e transporte cargas evitando as patrulhas. Use a tela sensível ao toque, teclado ou controle. A primeira carga pode demorar.",
     "help_theogony": "Colete recursos, construa uma aldeia e lance feitiços nas ilhas de Hauvelo. Em um PC com WebGPU, selecione Play e depois Start match. A primeira partida pode demorar para carregar.",
-    "help_baller": "Escolha a câmera e toque em Done no vestiário. Selecione Play, escolha os times e pressione Start Match. Vire o celular na horizontal. No PC use teclado e mouse ou controle."
+    "help_baller": "Escolha a câmera e toque em Done no vestiário. Selecione Play, escolha os times e pressione Start Match. Vire o celular na horizontal. No PC use teclado e mouse ou controle.",
+    "interactiveMap": "Mapa interativo",
+    "worldNews": "Notícias do mundo",
+    "explore": "Explorar a Terra",
+    "help_earthonline": "Arraste o globo e selecione um marcador colorido para ver um vídeo. Ative 全球新闻 (Notícias do mundo) e toque no nome de um país em dourado para ler notícias locais. O mapa está em chinês."
   },
   "fr": {
     "lang": "fr",
@@ -967,7 +1007,11 @@ const locales = {
     "help_saltyknuckles": "Choisissez l’un des trois combattants et frayez-vous un chemin sur les quais sous la pluie, en solo ou à deux.",
     "help_asteroid": "Extrayez du minerai et transportez du fret en évitant les patrouilles. Jouez au tactile, au clavier ou à la manette. Le premier chargement peut prendre du temps.",
     "help_theogony": "Récoltez des ressources, fondez un village et changez le relief des îles de Hauvelo par magie. Sur PC avec WebGPU, choisissez Play puis Start match. Le premier chargement peut être long.",
-    "help_baller": "Choisissez la caméra puis Done dans le vestiaire. Sélectionnez Play, vos équipes et Start Match. Sur mobile, jouez en mode paysage. Sur PC, utilisez le clavier et la souris ou une manette."
+    "help_baller": "Choisissez la caméra puis Done dans le vestiaire. Sélectionnez Play, vos équipes et Start Match. Sur mobile, jouez en mode paysage. Sur PC, utilisez le clavier et la souris ou une manette.",
+    "interactiveMap": "Carte interactive",
+    "worldNews": "Actualités mondiales",
+    "explore": "Explorer la Terre",
+    "help_earthonline": "Faites tourner le globe et sélectionnez un repère coloré pour voir une vidéo. Activez 全球新闻 (Actualités mondiales), puis choisissez un pays en doré pour lire les nouvelles locales. La carte est en chinois."
   },
   "de": {
     "lang": "de",
@@ -1055,6 +1099,10 @@ const locales = {
     "help_saltyknuckles": "Wähle einen von drei Kämpfern und kämpfe dich allein oder zu zweit durch den nächtlichen Regen am Hafen.",
     "help_asteroid": "Baue Erz auf Asteroiden ab und transportiere Fracht an Patrouillen vorbei. Spiele per Touch, Tastatur oder Gamepad. Der erste Start kann etwas dauern.",
     "help_theogony": "Sammle Ressourcen, baue eine Siedlung und forme die Inseln von Hauvelo mit Magie. Wähle auf einem PC mit WebGPU erst Play, dann Start match. Der erste Start kann etwas dauern.",
-    "help_baller": "Wähle die Kamera und drücke in der Kabine Done. Wähle Play, die Teams und dann Start Match. Spiele am Handy im Querformat, am PC mit Maus und Tastatur oder Gamepad."
+    "help_baller": "Wähle die Kamera und drücke in der Kabine Done. Wähle Play, die Teams und dann Start Match. Spiele am Handy im Querformat, am PC mit Maus und Tastatur oder Gamepad.",
+    "interactiveMap": "Interaktive Karte",
+    "worldNews": "Weltnachrichten",
+    "explore": "Erde erkunden",
+    "help_earthonline": "Drehe den Globus und wähle eine farbige Markierung für ein Video. Aktiviere 全球新闻 (Weltnachrichten) und wähle einen goldenen Ländernamen für lokale Berichte. Die Karte ist auf Chinesisch."
   }
 };

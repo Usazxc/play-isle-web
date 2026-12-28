@@ -1,5 +1,5 @@
 'use strict';
-// Only our own games run inside PlayIsle. Other games open on their authors’ sites.
+// Embedded games stay on PlayIsle. Links open the original site in a new tab.
 const titles = [
  ['breakwater','Breakwater','shooter','action',
   'harbor missions Breakwater 闯关 海港',
@@ -7,6 +7,9 @@ const titles = [
  ['earth','Beyond Earth','simulation','space',
   'launch orbit exploration 超越地球 星际探索 发射',
   {"author":"Usazxc","device":"desktop","mode":"frame","url":"https://usazxc.github.io/beyond-earth-play/?v=131"}],
+ ['earthonline','Earth Online','interactiveMap','worldNews',
+  'earth online earthonline globe world map travel geography videos 地球在线 地球在線 互动地球 探索世界 全球新闻 地图 地理 视频 地球儀 지구 โลก',
+  {author:'Usazxc',device:'both',mode:'link',action:'explore',url:'https://usazxc.github.io/earth-online/'}],
  ['saltyknuckles','Salty Knuckles','fighting','action',
   'arcade brawler co-op two players gamepad saltyknuckles 街机 横版 双人 海港 霓虹 手柄',
   {"author":"Indie AI Labs","device":"both","mode":"link","url":"https://indieailabs.com/saltyknuckles/","preview":"https://indieailabs.com/saltyknuckles/preview.jpg?v=5"}],
@@ -25,6 +28,7 @@ const catalog = titles.map(([id,title,genre,tag,keywords,source])=>{
   for(const [lang,copy] of Object.entries(locales)){
     let name=title;
     if(id==='breakwater')name=({zh:'破浪突击',tw:'破浪突擊'})[lang]||title;
+    if(id==='earthonline')name=({zh:'地球在线',tw:'地球在線'})[lang]||title;
     if(id==='theogony')name+=' · '+copy.demo;
     if(id==='baller')name+=' · '+copy.beta;
     game.texts[lang]={name,genre:copy[genre],tag:copy[tag],keywords,help:copy['help_'+id]};

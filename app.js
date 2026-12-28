@@ -132,8 +132,9 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'11';
-  return `<img class="art" alt="${name} ${t('gameplay')}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
+  const version=document.documentElement.dataset.assets||'12';
+  const description=g.action==='explore'?g.texts[language].genre:t('gameplay');
+  return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
  <path d="M14 31C3 24 0 12 9 2C1 13 5 25 14 31" />
@@ -155,10 +156,10 @@ function tile(g,n){
   const target=link?official(g):`href="#play/${g.id}"`;
   return `<article class="card${link?' external':''}${n?' podium top'+n:''}">
     <div class="cover">${cover(g)}${badge(n)}
-      <span class="hoverPlay" aria-hidden="true">${link?icon('open')+t('official'):icon('play')+t('play')}</span>
+      <span class="hoverPlay" aria-hidden="true">${link?icon('open')+t(g.action||'official'):icon('play')+t('play')}</span>
     </div>
     <div class="row"><div class="details"><h3><a ${target} title="${esc(name)} · ${esc(help)}">${esc(name)}${link?icon('open'):''}</a></h3>
-    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${esc(genre)} · ${esc(platform(g))}</span></small></div>
+    <small><span>${g.author==='Usazxc'?'@':''}${esc(g.author)}</span><span>${esc(genre)} · ${esc(platform(g))}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
   </article>`;
 }
@@ -215,7 +216,7 @@ function renderPlayerText(){
   $('.playHead .back').innerHTML=icon('back')+t('back');
   $('.playHead .meta').innerHTML=`<h2>${esc(name)}</h2><span>${esc(g.author)} · ${esc(platform(g))}</span>`;
   if(g.mode==='link'){
-    stage.innerHTML=`${cover(g)}<a class="primary visit" ${official(g)}>${icon('open')}${t('official')}</a>`;
+    stage.innerHTML=`${cover(g)}<a class="primary visit" ${official(g)}>${icon('open')}${t(g.action||'official')}</a>`;
   }else if(frame){
     frame.title=name;
     $('.shrink').setAttribute('aria-label',t('exit'));
