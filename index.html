@@ -1,47 +1,53 @@
 <!doctype html>
-<html lang="en" data-release="0.10.0" data-assets="7e8470ceccd2">
+<html lang="en" data-release="0.11.0" data-assets="8b0b5a70a604">
 <head>
 <link rel="canonical" href="https://usazxc.github.io/play-isle-web/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
 <meta name="description" content="Play browser games on PlayIsle, from Breakwater and Beyond Earth to Salty Knuckles, Asteroid Outlaw, THEOGONY and Baller.">
-<link rel="icon" href="logo.svg?v=7e8470ceccd2">
+<link rel="icon" href="logo.svg?v=8b0b5a70a604">
 <title>PlayIsle · Games</title>
-<link rel="preload" href="assets/shots/breakwater.jpg?v=7e8470ceccd2" as="image">
-<link rel="stylesheet" href="style.css?v=7e8470ceccd2">
-<script defer src="catalog.js?v=7e8470ceccd2"></script><script defer src="app.js?v=7e8470ceccd2"></script>
+<link rel="preload" href="assets/shots/breakwater.jpg?v=8b0b5a70a604" as="image">
+<link rel="stylesheet" href="style.css?v=8b0b5a70a604">
+<script defer src="i18n.js?v=8b0b5a70a604"></script><script defer src="catalog.js?v=8b0b5a70a604"></script><script defer src="app.js?v=8b0b5a70a604"></script>
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="#home" aria-label="PlayIsle home"><img src="logo.svg?v=7e8470ceccd2" alt="">PlayIsle</a>
+<a class="brand" href="#home" aria-label="PlayIsle home"><img src="logo.svg?v=8b0b5a70a604" alt="">PlayIsle</a>
 <nav id="nav"></nav>
 <div class="tools">
 <label class="search" id="searchBox"><span data-icon="search"></span><input id="search" placeholder="Search games" aria-label="Search games" maxlength="60" autocomplete="off" type="search"><kbd>/</kbd></label>
 <button class="icon mobileSearch" aria-label="Search" data-action="search" data-icon="search"></button>
-<button class="primary add" data-action="random"><span data-icon="play"></span><span data-zh="随机玩一款">Surprise me</span></button>
-<button class="language" id="language" type="button" data-action="language" lang="zh-CN" title="切换到中文" aria-label="切换到中文"><span data-icon="globe"></span><span data-zh="EN">中文</span></button>
+<button class="primary add" data-action="random"><span data-icon="play"></span><span data-text="random">Surprise me</span></button>
+<div class="languagePicker">
+<button class="language" id="language" type="button" aria-controls="languageMenu" aria-expanded="false" aria-label="Language"><span data-icon="globe"></span><span id="languageCode">EN</span><span data-icon="down"></span></button>
+<section class="languageMenu" id="languageMenu" aria-labelledby="languageHeading" hidden>
+<h2 id="languageHeading" data-text="language">Language</h2>
+<div id="languageChoices"></div>
+</section>
+</div>
 </div>
 </div></header>
 <main id="shelf">
 <section class="hero">
-<h1 data-zh="即玩岛">PlayIsle</h1>
-<p data-zh="从雨夜码头到小行星带，点开封面就能玩。">Pick a game and play in your browser.</p>
+<h1 data-text="brand">PlayIsle</h1>
+<p data-text="tagline">Pick a game and play in your browser.</p>
 </section>
 <div class="wrap catalog">
 <div class="pageIntro" hidden><h1 id="pageTitle"></h1><p id="caption"></p></div>
 <div id="grid" class="grid"></div>
-<div id="empty" hidden><img src="logo.svg?v=7e8470ceccd2" alt=""><h2></h2><button class="primary" data-action="reset" data-zh="浏览全部游戏">Browse all games</button></div>
+<div id="empty" hidden><img src="logo.svg?v=8b0b5a70a604" alt=""><h2></h2><button class="primary" data-action="reset" data-text="browse">Browse all games</button></div>
 </div>
 </main>
 <main id="play" hidden class="wrap"></main>
-<footer class="wrap"><span data-zh="即玩岛 · PlayIsle">PlayIsle</span><button data-action="about" data-zh="关于本站">About</button></footer>
+<footer class="wrap"><span data-text="brand">PlayIsle</span><button data-action="about" data-text="about">About</button></footer>
 <dialog id="about" aria-labelledby="aboutTitle"><button class="close icon" data-action="dismiss" data-icon="x" aria-label="Close"></button>
-<h2 id="aboutTitle" data-zh="关于即玩岛">About PlayIsle</h2>
-<p data-zh="《破浪突击》和《Beyond Earth》由 Usazxc 制作，推荐使用支持 WebGL 2 的电脑浏览器和键鼠。">Breakwater and Beyond Earth by Usazxc run here on PlayIsle. For best results, use a desktop browser with WebGL 2, a keyboard and a mouse.</p>
-<p data-zh="《Salty Knuckles》《Asteroid Outlaw》和《Baller》支持手机和电脑。点击封面会在新标签页打开作者的游戏。">Salty Knuckles, Asteroid Outlaw and Baller work on mobile and desktop. Select a cover to play on the developer’s site in a new tab.</p>
-<p data-zh="《THEOGONY》是海岛即时战略游戏，点击封面可前往官网试玩。请使用支持硬件 WebGPU 的电脑浏览器和键鼠。">Try THEOGONY on its official site. This strategy game needs a desktop browser with hardware WebGPU support, a keyboard and a mouse.</p>
-<p data-zh="语言偏好、收藏和最近玩过保存在当前浏览器。切换界面语言不会改变游戏内的语言。">This browser saves your language, favorites and recently played games. Changing the site language leaves the games themselves unchanged.</p>
+<h2 id="aboutTitle" data-text="aboutTitle">About PlayIsle</h2>
+<p data-text="aboutOwn">Breakwater and Beyond Earth by Usazxc run here on PlayIsle. For best results, use a desktop browser with WebGL 2, a keyboard and a mouse.</p>
+<p data-text="aboutMobile">Salty Knuckles, Asteroid Outlaw and Baller work on mobile and desktop. Select a cover to play on the developer’s site in a new tab.</p>
+<p data-text="aboutDemo">Try THEOGONY on its official site. This strategy game needs a desktop browser with hardware WebGPU support, a keyboard and a mouse.</p>
+<p data-text="aboutPrefs">This browser saves your language, favorites and recently played games. Changing the site language leaves the games themselves unchanged.</p>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
