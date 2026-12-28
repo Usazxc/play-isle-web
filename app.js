@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const escapes = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
 const esc = s => String(s).replace(/[&<>"']/g,c=>escapes[c]);
 const paths = {
+  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
   clock:'<path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v5l3 2"/>',
   plus:'<path d="M5 12h14M12 5v14"/>',
@@ -23,16 +24,24 @@ const paths = {
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]}</svg>`;
 document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
-const nav={home:'游戏库',likes:'我的收藏',recent:'最近玩过',rank:'排行榜'};
 const release=document.documentElement.dataset.release;
 const github='https://github.com/Usazxc/play-isle-web';
-const desc={rank:'每周一按北京时间重新统计推荐票。',likes:'点击爱心可取消收藏。',recent:'按最近打开的顺序排列。'};
-const devices={desktop:'电脑键鼠',both:'手机 · 电脑'};
-const platform=g=>g.requires?`${devices[g.device]} · ${g.requires}`:devices[g.device];
 const read=(k,f=[])=>{try{return JSON.parse(localStorage.getItem('isle.'+k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem('isle.'+k,JSON.stringify(v))}catch{}};
+let language=read('language')==='zh'?'zh':'en';
+const t=(en,zh)=>language==='zh'?zh:en;
+const devices={
+  en:{desktop:'Desktop',both:'Mobile · Desktop'},
+  zh:{desktop:'电脑键鼠',both:'手机 · 电脑'}
+};
+const platform=(g,lang=language)=>[devices[lang][g.device],g.requires].filter(Boolean).join(' · ');
 const items=catalog;
 const findGame=id=>items.find(g=>g.id===id);
+// Search both languages, including after the player switches languages mid-search.
+const searchIndex=new Map(items.map(g=>[g.id,[g.author,...['en','zh'].flatMap(lang=>{
+  const {name,genre,tag,keywords}=g[lang];
+  return [name,genre,tag,keywords,platform(g,lang)];
+})].join(' ').toLowerCase()]));
 function savedIds(key){
  const ids=read(key);
  return Array.isArray(ids)?[...new Set(ids.filter(findGame))]:[];
@@ -43,11 +52,48 @@ const phone=()=>matchMedia('(pointer:coarse) and (max-width:1100px), (max-width:
 const notify=t=>{clearTimeout(task);$('#toast').textContent=t;$('#toast').hidden=false;task=setTimeout(()=>$('#toast').hidden=true,2500)};
 const local=location.protocol==='file:';
 if(release){
-  nav.rank='精选榜单';
-  desc.rank='按编辑精选顺序展示。点击卡片上的置顶按钮，可在当前浏览器优先看到喜欢的游戏。';
-  $('footer span').insertAdjacentHTML('afterend',`<a href="${github}/commits/main/" target="_blank" rel="noopener noreferrer">v${esc(release)} 更新记录 ${icon('open')}</a>`);
+  $('footer span').insertAdjacentHTML('afterend',`<a id="updates" href="${github}/commits/main/" target="_blank" rel="noopener noreferrer"></a>`);
   mine=savedIds('pins');
 }
+const staticText=[...document.querySelectorAll('[data-zh]')].map(el=>[el,el.textContent]);
+const description=$('meta[name=description]');
+const englishDescription=description.content;
+let nav,desc;
+function translatePage(){
+  document.documentElement.lang=t('en','zh-CN');
+  description.content=t(englishDescription,'在即玩岛发现网页游戏，体验破浪突击、Beyond Earth、Salty Knuckles、Asteroid Outlaw、THEOGONY 和 Baller。');
+  for(const [el,en] of staticText)el.textContent=t(en,el.dataset.zh);
+  const switcher=$('#language');
+  switcher.lang=t('zh-CN','en');
+  switcher.title=t('切换到中文','Switch to English');
+  switcher.setAttribute('aria-label',switcher.title);
+  $('.brand').setAttribute('aria-label',t('PlayIsle home','即玩岛首页'));
+  $('.close').setAttribute('aria-label',t('Close','关闭'));
+  $('.mobileSearch').setAttribute('aria-label',t('Search','搜索'));
+  $('#search').placeholder=t('Search games','搜索游戏');
+  $('#search').setAttribute('aria-label',$('#search').placeholder);
+  $('.add').setAttribute('aria-label',t('Play a random game','随机玩一款'));
+  if(release)$('#updates').innerHTML=`v${esc(release)} ${t('Updates','更新记录')} ${icon('open')}`;
+  nav={
+    home:t('Games','游戏库'),likes:t('Favorites','我的收藏'),recent:t('Recent','最近玩过'),
+    rank:release?t('Top Picks','精选榜单'):t('Rankings','排行榜')
+  };
+  desc={
+    rank:release?t('Our picks for you. Pin a game to keep it at the top in this browser.','按编辑精选顺序展示。点击卡片上的置顶按钮，可在当前浏览器优先看到喜欢的游戏。')
+                :t('Votes reset every Monday, Beijing time.','每周一按北京时间重新统计推荐票。'),
+    likes:t('Select the heart to remove a game from your favorites.','点击爱心可取消收藏。'),
+    recent:t('Your most recently opened games appear first.','按最近打开的顺序排列。')
+  };
+}
+function switchLanguage(){
+  language=t('zh','en');
+  save('language',language);
+  $('#toast').hidden=true;
+  translatePage();
+  render();
+  if(active)renderPlayerText();
+}
+translatePage();
 const query=()=>$('#search').value.toLowerCase().trim();
 const weekly=id=>release?Number(mine.includes(id)):votes[id]||0;
 const remember=id=>{recent=[id,...recent.filter(x=>x!==id)].slice(0,40);save('recent',recent)};
@@ -56,10 +102,11 @@ document.addEventListener('error',e=>{
   if(e.target instanceof HTMLImageElement && e.target.classList.contains('remote'))e.target.hidden=true;
 },true);
 function cover(g){
-  if(g.preview)return `<span class="fallback" aria-hidden="true">${esc(g.name)}</span>
-    <img class="art remote" alt="${esc(g.name)} 官方预览" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'9';
-  return `<img class="art" alt="${esc(g.name)}实机画面" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
+  const name=esc(g[language].name);
+  if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
+    <img class="art remote" alt="${name} ${t('official preview','官方预览')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
+  const version=document.documentElement.dataset.assets||'10';
+  return `<img class="art" alt="${name} ${t('gameplay','实机画面')}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
 const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
  <path d="M14 31C3 24 0 12 9 2C1 13 5 25 14 31" />
@@ -68,7 +115,7 @@ const sprig=`<svg viewBox="0 0 16 32" aria-hidden="true" fill="currentColor">
 function badge(n){
   if(!n)return '';
   const twig=n<=3?sprig:'';
-  return `<span aria-label="第 ${n} 名" class="rank medal-${n}">${twig}<b>${n}</b>${twig}</span>`;
+  return `<span aria-label="${t('Rank '+n,'第 '+n+' 名')}" class="rank medal-${n}">${twig}<b>${n}</b>${twig}</span>`;
 }
 function ranked(){
   const mobileHome=view==='home'&&phone();
@@ -76,66 +123,94 @@ function ranked(){
     (mobileHome?Number(b.device==='both')-Number(a.device==='both'):0));
 }
 function tile(g,n){
+  const {name,genre,help}=g[language];
   const link=g.mode==='link';
   const target=link?official(g):`href="#play/${g.id}"`;
   return `<article class="card${link?' external':''}${n?' podium top'+n:''}">
     <div class="cover">${cover(g)}${badge(n)}
-      <span class="hoverPlay" aria-hidden="true">${link?icon('open')+'官网开玩':icon('play')+'Play'}</span>
+      <span class="hoverPlay" aria-hidden="true">${link?icon('open')+t('Play on site','官网开玩'):icon('play')+t('Play','开玩')}</span>
     </div>
-    <div class="row"><div class="details"><h3><a ${target} title="${esc(g.name)} · ${esc(g.help)}">${esc(g.name)}${link?icon('open'):''}</a></h3>
-    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${g.genre} · ${esc(platform(g))}</span></small></div>
+    <div class="row"><div class="details"><h3><a ${target} title="${esc(name)} · ${esc(help)}">${esc(name)}${link?icon('open'):''}</a></h3>
+    <small><span>${link?'':'@'}${esc(g.author)}</span><span>${esc(genre)} · ${esc(platform(g))}</span></small></div>
     <div class="react">${heart(g)}${vote(g)}</div></div>
   </article>`;
 }
-const toggle=(action,g,cls,pressed,symbol,word,inner='')=>`<button class="${cls} ${pressed?(action==='vote'?'voted':'liked'):''}" aria-pressed="${pressed}" aria-label="${pressed?'取消':''}${word}《${esc(g.name)}》" title="${pressed?'取消':''}${word}" data-id="${g.id}" data-action="${action}">${icon(symbol)}${inner}</button>`;
-const heart=(g,card=true)=>toggle('like',g,card?'heart':'action',likes.includes(g.id),'heart','收藏',card?'':`<span>${likes.includes(g.id)?'已收藏':'收藏'}</span>`);
+function toggle(action,g,cls,pressed,symbol,label,inner=''){
+ const name=g[language].name;
+ return `<button class="${cls} ${pressed?(action==='vote'?'voted':'liked'):''}" aria-pressed="${pressed}" aria-label="${esc(label+t(' '+name,'《'+name+'》'))}" title="${esc(label)}" data-id="${g.id}" data-action="${action}">${icon(symbol)}${inner}</button>`;
+}
+function heart(g,card=true){
+ const on=likes.includes(g.id);
+ const label=on?t('Unfavorite','取消收藏'):t('Favorite','收藏');
+ return toggle('like',g,card?'heart':'action',on,'heart',label,card?'':`<span>${on?t('Saved','已收藏'):label}</span>`);
+}
 function vote(g,card=true){
  const on=mine.includes(g.id);
- if(release)return toggle('vote',g,card?'vote pin':'action',on,'up','置顶',`<span>${on?'已置顶':'置顶'}</span>`);
- return toggle('vote',g,card?'vote':'action',on,'up','推荐',card?weekly(g.id):`<span>推荐</span>${weekly(g.id)}`);
+ if(release){
+   const label=on?t('Unpin','取消置顶'):t('Pin','置顶');
+   return toggle('vote',g,card?'vote pin':'action',on,'up',label,`<span>${on?t('Pinned','已置顶'):label}</span>`);
+ }
+ const label=on?t('Remove vote for','取消推荐'):t('Vote for','推荐');
+ return toggle('vote',g,card?'vote':'action',on,'up',label,card?weekly(g.id):`<span>${t('Vote','推荐')}</span>${weekly(g.id)}`);
 }
 function filter(){
-  let list=ranked().filter(g=>!query()||[g.name,g.genre,g.tag,g.author,g.keywords,platform(g)].join(' ').toLowerCase().includes(query()));
+  const term=query();
+  let list=ranked().filter(g=>searchIndex.get(g.id).includes(term));
   if(view==='likes')list=list.filter(g=>likes.includes(g.id));
   if(view==='recent')list=recent.map(id=>list.find(g=>g.id===id)).filter(Boolean);
   return list;
 }
 function render(){
+  document.title=active?active[language].name+' · '+t('PlayIsle','即玩岛'):t('PlayIsle','PlayIsle 即玩岛')+' · '+nav[view];
+  $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}" class="${view===k?'current':''}">${n}</a>`).join('');
+  if(active)return;
   const list=filter(),home=view==='home'&&!query();
   $('.hero').hidden=!home;$('.pageIntro').hidden=home;
-  $('#nav').innerHTML=Object.entries(nav).map(([k,n])=>`<a href="#${k}" class="${view===k?'current':''}">${n}</a>`).join('');
-  $('#pageTitle').textContent=query()?'搜索结果':nav[view];
-  $('#caption').textContent=query()?`“${$('#search').value}” · 找到 ${list.length} 款游戏`:desc[view]||'';
+  $('#pageTitle').textContent=query()?t('Search results','搜索结果'):nav[view];
+  const count=t(list.length+(list.length===1?' game':' games'),'找到 '+list.length+' 款游戏');
+  $('#caption').textContent=query()?`“${$('#search').value}” · ${count}`:desc[view]||'';
   $('#grid').innerHTML=list.map((g,i)=>tile(g,view==='rank'?i+1:0)).join('');
   $('#empty').hidden=!!list.length;
-  $('#empty h2').textContent=({likes:!likes.length&&'还没有收藏，点游戏旁边的爱心试试',recent:!recent.length&&'玩过的游戏会出现在这里'})[view]||'没有符合条件的游戏，换个筛选试试';
+  $('#empty h2').textContent=({
+    likes:!likes.length&&t('Select the heart on a game to save it here.','还没有收藏，点游戏旁边的爱心试试'),
+    recent:!recent.length&&t('Games you play will appear here.','玩过的游戏会出现在这里')
+  })[view]||t('No games found. Try another search.','没有符合条件的游戏，换个关键词试试');
 }
 function buttons(){
  if(!active)return;
- $('#social').innerHTML=heart(active,false)+vote(active,false)+`<button class="action" data-action="share" aria-label="复制链接">${icon('share')}<span>分享</span></button>`;
+ $('#social').innerHTML=heart(active,false)+vote(active,false)+`<button class="action" data-action="share" aria-label="${t('Copy link','复制链接')}">${icon('share')}<span>${t('Share','分享')}</span></button>`;
+}
+// Keep the live iframe in place when switching languages.
+function renderPlayerText(){
+  const g=active,{name,help}=g[language];
+  const stage=$('.stage'),frame=stage.querySelector('iframe');
+  const original=`<a class="action" ${official(g)}>${icon('open')}${t('Open in new tab','独立打开')}</a>`;
+  $('.playHead .back').innerHTML=icon('back')+t('Back','返回');
+  $('.playHead .meta').innerHTML=`<h2>${esc(name)}</h2><span>${esc(g.author)} · ${esc(platform(g))}</span>`;
+  if(g.mode==='link'){
+    stage.innerHTML=`${cover(g)}<a class="primary visit" ${official(g)}>${icon('open')}${t('Play on official site','前往官网开玩')}</a>`;
+  }else if(frame){
+    frame.title=name;
+    $('.shrink').setAttribute('aria-label',t('Exit fullscreen','退出全屏'));
+  }else{
+    stage.innerHTML=`<div class="warning"><h2>${t('Best on desktop','建议使用电脑键鼠')}</h2><p>${t('Copy the link to play on a computer with a keyboard and mouse.','你可以复制游戏链接，在电脑浏览器中继续。')}</p>${original}</div>`;
+  }
+  $('.toolbar').innerHTML=`<p><strong>${t('How to play','玩法')}</strong>${esc(help)}</p><div class="playActions">
+    ${frame?original+`<button class="action" data-action="restart">${icon('restart')}${t('Restart','重开')}</button><button class="action" data-action="full">${icon('full')}${t('Fullscreen','全屏')}</button>`:''}
+    <button class="primary" data-action="next">${t('Next game','下一款')}${icon('next')}</button></div>`;
+  buttons();
 }
 function launch(g){
   active=g;
-  const ok=g.mode==='frame'&&!phone();
-  const original=`<a class="action" ${official(g)}>${icon('open')}独立打开</a>`;
-  let stage;
-  if(g.mode==='link'){
-    stage=`${cover(g)}<a class="primary visit" ${official(g)}>${icon('open')}前往官网开玩</a>`;
-  }else if(ok){
-    stage=`<iframe title="${esc(g.name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
-      <button class="icon shrink" data-action="full" aria-label="退出全屏">${icon('x')}</button>`;
-  }else{
-    stage=`<div class="warning"><h2>建议使用电脑键鼠</h2><p>你可以复制游戏链接，在电脑浏览器中继续。</p>${original}</div>`;
-  }
-  $('#play').innerHTML=`<div class="playHead"><button class="back" data-action="back">${icon('back')}返回</button>
-    <div class="meta"><h2>${esc(g.name)}</h2><span>${esc(g.author)} · ${esc(platform(g))}</span></div>
-    <div class="playActions" id="social"></div></div>
-    <div class="stage ${g.mode}">${stage}</div>
-    <div class="toolbar"><p><strong>玩法</strong>${esc(g.help)}</p><div class="playActions">
-    ${ok?original:''}${ok?`<button class="action" data-action="restart">${icon('restart')}重开</button><button class="action" data-action="full">${icon('full')}全屏</button>`:''}
-    <button class="primary" data-action="next">下一款${icon('next')}</button></div></div>`;
-  buttons();
-  if(ok)remember(g.id);
+  const embed=g.mode==='frame'&&!phone();
+  const frame=embed?`<iframe title="${esc(g[language].name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
+      <button class="icon shrink" data-action="full">${icon('x')}</button>`:'';
+  $('#play').innerHTML=`<div class="playHead"><button class="back" data-action="back"></button>
+    <div class="meta"></div><div class="playActions" id="social"></div></div>
+    <div class="stage ${g.mode}">${frame}</div><div class="toolbar"></div>`;
+  render();
+  renderPlayerText();
+  if(embed)remember(g.id);
 }
 function route(){
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -146,11 +221,11 @@ function route(){
  active=null;
  $('#play').innerHTML='';$('#play').hidden=!game;$('#shelf').hidden=!!game;
  document.body.classList.toggle('playing',!!game);
- if(game){document.title=game.name+' · 即玩岛';launch(game);window.scrollTo(0,0);return}
+ if(game){launch(game);window.scrollTo(0,0);return}
  const next=Object.keys(nav).includes(hash)?hash:'home';
  if(hash&&next!==hash)history.replaceState(null,'','#home');
  if(next!==view||!returning){reset();lastTop=0}
- view=next;document.title='PlayIsle 即玩岛 · '+nav[view];render();window.scrollTo(0,lastTop);
+ view=next;render();window.scrollTo(0,lastTop);
 }
 function reset(){$('#search').value=''}
 function go(target){
@@ -166,7 +241,7 @@ function randomGame(){
 }
 async function api(path,data){
  const response=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
- if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.error||'服务暂时不可用')}
+ if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.error||t('Service unavailable','服务暂时不可用'))}
  return response.json();
 }
 function apply(data){
@@ -176,7 +251,7 @@ function apply(data){
 }
 async function load(){
  if(!local&&!release){
-   try{apply(await api('shelf'));online=true}catch{notify('当前为离线试玩，投票暂不可用')}
+   try{apply(await api('shelf'));online=true}catch{notify(t('You’re offline. Voting is unavailable.','当前为离线试玩，投票暂不可用'))}
  }
  route();
 }
@@ -187,14 +262,14 @@ async function recommend(id){
    const on=!mine.includes(id);
    mine=on?[id,...mine]:mine.filter(x=>x!==id);
    save('pins',mine);render();buttons();
-   notify(on?'已在本浏览器置顶':'已取消置顶');
+   notify(on?t('Pinned in this browser','已在本浏览器置顶'):t('Unpinned','已取消置顶'));
    return;
  }
- if(!online){notify('请通过本地服务打开网站后投票');return}
+ if(!online){notify(t('Open the local site to vote.','请通过本地服务打开网站后投票'));return}
  voting=true;
  const on=!mine.includes(id);
- try{apply(await api('vote',{id,on}));render();buttons();notify(on?'已推荐，计入本周排行榜':'已取消推荐')}
- catch{notify('投票未保存，请刷新重试')}finally{voting=false}
+ try{apply(await api('vote',{id,on}));render();buttons();notify(on?t('Vote counted for this week','已推荐，计入本周排行榜'):t('Vote removed','已取消推荐'))}
+ catch{notify(t('Vote failed. Refresh and try again.','投票未保存，请刷新重试'))}finally{voting=false}
 }
 async function toggleFull(){
  const stage=$('.stage');
@@ -205,8 +280,8 @@ async function toggleFull(){
 async function share(){
  const url=new URL(location.href);
  if(lan)url.hostname=lan;
- try{await navigator.clipboard.writeText(url.href);notify(lan?'已复制链接，同一局域网内可打开':'已复制游戏链接')}
- catch{window.prompt('复制游戏链接',url.href)}
+ try{await navigator.clipboard.writeText(url.href);notify(lan?t('Link copied. Open it on the same network.','已复制链接，同一局域网内可打开'):t('Game link copied','已复制游戏链接'))}
+ catch{window.prompt(t('Copy game link','复制游戏链接'),url.href)}
 }
 document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');if(!el)return;
@@ -214,6 +289,7 @@ document.addEventListener('click',e=>{
  if(el.getAttribute('href')?.startsWith('#')&&el.hash&&location.hash===el.hash){e.preventDefault();route();return}
  const id=el.dataset.id;
  switch(el.dataset.action){
+ case 'language':switchLanguage();break;
  case 'search':
    $('#searchBox').classList.toggle('open');
    if($('#searchBox').classList.contains('open'))$('#search').focus();break;
@@ -222,7 +298,7 @@ document.addEventListener('click',e=>{
  case 'random':case 'next':randomGame();break;
  case 'like':
    likes=likes.includes(id)?likes.filter(k=>k!==id):[id,...likes];save('likes',likes);
-   render();buttons();notify(likes.includes(id)?'已加入我的收藏':'已取消收藏');break;
+   render();buttons();notify(likes.includes(id)?t('Added to favorites','已加入我的收藏'):t('Removed from favorites','已取消收藏'));break;
  case 'vote':recommend(id);break;
  case 'back':location.replace('#'+view);break;
  case 'restart':launch(active);break;

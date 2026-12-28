@@ -17,6 +17,20 @@ const titles = [
   {author:'Nick Pravorov',device:'both',mode:'link',url:'https://pravorovnick.tech/baller/play/',
    preview:'https://pravorovnick.tech/baller/img/shot-player-comet-shot.webp'}]
 ];
+const english = {
+  breakwater:{name:'Breakwater',genre:'Shooter',tag:'Action',keywords:'harbor missions',
+    help:'Press Enter to start a mission. Move with WASD, shoot with J and jump with K.'},
+  earth:{genre:'Simulation',tag:'Space',keywords:'launch orbit exploration',
+    help:'Choose a mission with your mouse and keyboard, then follow the prompts. Loading the orbital scene for the first time may take a while.'},
+  saltyknuckles:{genre:'Fighting',tag:'Action',keywords:'arcade brawler co-op two players gamepad',
+    help:'Pick one of three fighters and battle your way across the docks on a rainy night. Play solo or team up with a friend.'},
+  asteroid:{genre:'Shooter',tag:'Space',keywords:'arcade ship mining cargo gamepad',
+    help:'Mine asteroids and haul cargo while dodging patrols. Use touch controls, a keyboard or a gamepad. The first load may take a while.'},
+  theogony:{name:'THEOGONY · Demo',genre:'Strategy',tag:'Real-time strategy',keywords:'island tribe god game',
+    help:'Gather resources, build a settlement and reshape the islands of Hauvelo with spells. In a desktop browser with hardware WebGPU support, select Play, then Start match. The first match may take a while to load.'},
+  baller:{name:'Baller · Beta',genre:'Football',tag:'Sports',keywords:'soccer league training gamepad',
+    help:'Pick a camera view, then select Done in the locker room. Choose Play, select your teams and press Start Match. On mobile, turn your phone sideways. On desktop, use a mouse and keyboard or a gamepad.'}
+};
 const catalog = titles.map(([id,name,genre,tag,help,keywords,source])=>({
-  id,name,genre,tag,help,keywords,...source
+  id,...source,zh:{name,genre,tag,help,keywords},en:{name,...english[id]}
 }));
