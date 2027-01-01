@@ -1,4 +1,4 @@
-# PlayIsle 即玩岛 · H5 v0.16.0
+# PlayIsle 即玩岛 · H5 v0.17.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
@@ -10,10 +10,11 @@ PlayIsle opens in English. Use the globe in the top right to choose from 12 lang
 
 ## Usazxc 的原创游戏
 
+- [暮锋 · Duskward](https://usazxc.github.io/play-isle-web/#play/duskward) · 骑马探索雪岭，或在城堡外指挥骑兵作战。支持电脑键鼠和手机触屏，手机建议横屏。[游戏详情](https://usazxc.github.io/play-isle-web/#details/duskward)
 - [破浪突击](https://usazxc.github.io/play-isle-web/#play/breakwater) · 在海港展开射击与载具作战。
 - [Beyond Earth](https://usazxc.github.io/play-isle-web/#play/earth) · 从发射基地前往空间站，探索深空。
 
-以上两款推荐使用电脑键鼠和支持 WebGL 2 的浏览器。
+《破浪突击》和《Beyond Earth》推荐使用电脑键鼠和支持 WebGL 2 的浏览器。
 
 ## [创新应用 · Innovative Apps](https://usazxc.github.io/play-isle-web/#apps)
 

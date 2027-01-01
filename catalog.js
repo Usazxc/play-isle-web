@@ -1,6 +1,9 @@
 'use strict';
 // Embedded games stay on PlayIsle. Links open the original site in a new tab.
 const titles = [
+ ['duskward','Duskward','openWorld','action',
+  'duskward 暮锋 暮鋒 骑马 骑兵 骑战 领军 野外会战 霜鹰 雪岭 天矛峰 长夜堡 中世纪 开放世界 medieval cavalry mounted combat horse knight horseback sword shield castle exploration',
+  {author:'Usazxc',device:'both',mode:'frame',url:'https://usazxc.github.io/duskward-play/'}],
  ['breakwater','Breakwater','shooter','action',
   'harbor missions Breakwater 闯关 海港',
   {"author":"Usazxc","device":"desktop","mode":"frame","url":"https://usazxc.github.io/breakwater/"}],
@@ -26,6 +29,10 @@ const titles = [
 // Only credit AI models explicitly identified by the creator. A library, IDE or
 // rendering API does not identify a model. The source link is shown in Details.
 const production = {
+  duskward:{
+    tech:'Three.js r160 · WebGL',
+    source:'https://github.com/Usazxc/duskward-play'
+  },
   breakwater:{
     tech:'JavaScript · WebGL 2',
     source:'https://github.com/Usazxc/breakwater'
@@ -55,6 +62,7 @@ const catalog = titles.map(([id,title,genre,tag,keywords,source])=>{
   const game={id,kind:'game',...source,production:production[id],texts:{}};
   for(const [lang,copy] of Object.entries(locales)){
     let name=title;
+    if(id==='duskward')name=({zh:'暮锋',tw:'暮鋒'})[lang]||title;
     if(id==='breakwater')name=({zh:'破浪突击',tw:'破浪突擊'})[lang]||title;
     if(id==='earthonline')name=({zh:'地球在线',tw:'地球在線'})[lang]||title;
     if(id==='theogony')name+=' · '+copy.demo;

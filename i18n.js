@@ -67,7 +67,7 @@ const locales = {
     "localLink": "Link copied. Open it on the same network.",
     "added": "Added to favorites",
     "removed": "Removed from favorites",
-    "aboutOwn": "Breakwater and Beyond Earth by Usazxc run here on PlayIsle. Use a desktop browser with WebGL 2, a keyboard and a mouse.",
+    "aboutOwn": "Duskward supports touch and keyboard controls. Breakwater and Beyond Earth by Usazxc run here on PlayIsle. Use a desktop browser with WebGL 2, a keyboard and a mouse.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw and Baller open on their official sites on mobile and desktop.",
     "aboutDemo": "The THEOGONY demo requires a desktop browser with hardware WebGPU support.",
     "aboutPrefs": "Your browser saves your language, favorites and recent games. Changing the site language leaves the games themselves unchanged.",
@@ -109,7 +109,10 @@ const locales = {
     "summary_saltyknuckles": "Three fighters take on a rain-soaked harbor. Fight through four districts alone or with a friend and face the boss.",
     "summary_asteroid": "Fly a smuggling run through a 3D asteroid belt. Every load of ore has to make it past the patrols.",
     "summary_theogony": "Lead a tribe on a curved island world. Balance gathering and training, then use spells to turn the terrain to your advantage.",
-    "summary_baller": "Chase the league title or practice on the training pitch. Play through the eyes of a footballer or follow the action from behind."
+    "summary_baller": "Chase the league title or practice on the training pitch. Play through the eyes of a footballer or follow the action from behind.",
+    "openWorld": "Open world",
+    "summary_duskward": "Ride through snowy passes and explore castles on foot, or lead a cavalry charge in a field battle.",
+    "help_duskward": "The game is in Chinese. Pick the left mode to explore or the right one to fight, then press the gold button. Move with WASD, attack with J, block with K and mount or dismount with X. On mobile, turn sideways and use the left stick and right buttons."
   },
   "zh": {
     "lang": "zh-CN",
@@ -177,7 +180,7 @@ const locales = {
     "localLink": "已复制链接，同一局域网内可打开。",
     "added": "已加入我的收藏",
     "removed": "已取消收藏",
-    "aboutOwn": "《破浪突击》和《Beyond Earth》由 Usazxc 制作，推荐使用支持 WebGL 2 的电脑浏览器和键鼠。",
+    "aboutOwn": "《暮锋》支持手机触控和电脑键鼠。 《破浪突击》和《Beyond Earth》由 Usazxc 制作，推荐使用支持 WebGL 2 的电脑浏览器和键鼠。",
     "aboutMobile": "《Salty Knuckles》《Asteroid Outlaw》和《Baller》支持手机和电脑，点击封面前往官网游玩。",
     "aboutDemo": "《THEOGONY》试玩版需要支持硬件 WebGPU 的电脑浏览器。",
     "aboutPrefs": "语言偏好、收藏和最近玩过保存在当前浏览器。切换界面语言不会改变游戏内的语言。",
@@ -219,7 +222,10 @@ const locales = {
     "summary_saltyknuckles": "从三名格斗家中选一位，独自或与好友并肩闯过雨夜港口的四个区域，迎战最后的首领。",
     "summary_asteroid": "驾驶货船穿行在立体的小行星带。采到矿石只是第一步，还得躲开巡逻队，把货安全运回港口。",
     "summary_theogony": "在弧形群岛上带领部落生存。安排族人采集、训练，用法术改变地形，在一对一交锋中抢占先机。",
-    "summary_baller": "带领球队争夺联赛冠军，或进入训练场练习射门。可以切换第一人称和第三人称视角。"
+    "summary_baller": "带领球队争夺联赛冠军，或进入训练场练习射门。可以切换第一人称和第三人称视角。",
+    "openWorld": "开放世界",
+    "summary_duskward": "骑马翻越雪岭，下马走进城堡的观星厅，或在野外会战中率领骑兵冲锋。",
+    "help_duskward": "选择「开放世界」或「野外会战」，再点下方金色按钮。WASD 移动，J 攻击，K 举盾，X 上下马，M 打开探索地图。手机建议横屏，左侧摇杆移动，右侧按钮战斗。"
   },
   "tw": {
     "lang": "zh-TW",
@@ -287,7 +293,7 @@ const locales = {
     "localLink": "連結已複製，可在同一區域網路開啟。",
     "added": "已加入收藏",
     "removed": "已取消收藏",
-    "aboutOwn": "《破浪突擊》和《Beyond Earth》由 Usazxc 製作，建議使用支援 WebGL 2 的電腦瀏覽器及鍵鼠。",
+    "aboutOwn": "《暮鋒》支援手機觸控與電腦鍵鼠。 《破浪突擊》和《Beyond Earth》由 Usazxc 製作，建議使用支援 WebGL 2 的電腦瀏覽器及鍵鼠。",
     "aboutMobile": "《Salty Knuckles》《Asteroid Outlaw》和《Baller》支援手機和電腦，點選封面前往官網遊玩。",
     "aboutDemo": "《THEOGONY》試玩版需要支援硬體 WebGPU 的電腦瀏覽器。",
     "aboutPrefs": "語言偏好、收藏和最近玩過的遊戲會儲存在瀏覽器。切換網站語言不會改變遊戲內的語言。",
@@ -329,7 +335,10 @@ const locales = {
     "summary_saltyknuckles": "從三名格鬥家中選一位，獨自或與好友並肩闖過雨夜港口的四個區域，迎戰最後的首領。",
     "summary_asteroid": "駕駛貨船穿越立體的小行星帶。採到礦石後，還得躲開巡邏隊，將貨物安全運回港口。",
     "summary_theogony": "在弧形群島上帶領部落生存。安排族人採集、訓練，施展法術改變地形，取得對戰優勢。",
-    "summary_baller": "帶領球隊爭奪聯賽冠軍，或到訓練場練習射門。可切換第一人稱和第三人稱視角。"
+    "summary_baller": "帶領球隊爭奪聯賽冠軍，或到訓練場練習射門。可切換第一人稱和第三人稱視角。",
+    "openWorld": "開放世界",
+    "summary_duskward": "騎馬翻越雪嶺，下馬走進城堡的觀星廳，或在野外會戰中率領騎兵衝鋒。",
+    "help_duskward": "選擇「开放世界」或「野外会战」，再點下方金色按鈕。WASD 移動，J 攻擊，K 舉盾，X 上下馬，M 開啟探索地圖。手機建議橫向遊玩，左側搖桿移動，右側按鈕戰鬥。"
   },
   "ko": {
     "lang": "ko",
@@ -397,7 +406,7 @@ const locales = {
     "localLink": "링크를 복사했습니다. 같은 네트워크에서 열어 주세요.",
     "added": "즐겨찾기에 추가됨",
     "removed": "즐겨찾기에서 삭제됨",
-    "aboutOwn": "Usazxc의 Breakwater와 Beyond Earth는 WebGL 2를 지원하는 PC 브라우저에서 키보드와 마우스로 즐기세요.",
+    "aboutOwn": "Duskward는 터치와 키보드 조작을 지원합니다. Usazxc의 Breakwater와 Beyond Earth는 WebGL 2를 지원하는 PC 브라우저에서 키보드와 마우스로 즐기세요.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw, Baller는 모바일과 PC에서 공식 사이트로 연결됩니다.",
     "aboutDemo": "THEOGONY 체험판은 하드웨어 WebGPU를 지원하는 PC 브라우저가 필요합니다.",
     "aboutPrefs": "언어, 즐겨찾기와 최근 게임은 이 브라우저에 저장됩니다. 사이트 언어를 바꿔도 게임 언어는 유지됩니다.",
@@ -439,7 +448,10 @@ const locales = {
     "summary_saltyknuckles": "세 명의 격투가 중 한 명을 고르세요. 혼자 또는 친구와 함께 비 내리는 항구의 네 구역을 돌파해 보스와 맞서세요.",
     "summary_asteroid": "3D 소행성대를 누비며 광석을 모으세요. 순찰대를 피해 화물을 항구까지 운반해야 합니다.",
     "summary_theogony": "섬으로 이루어진 세계에서 부족을 이끄세요. 채집과 훈련을 배분하고 주문으로 지형을 바꿔 대결에서 승리하세요.",
-    "summary_baller": "리그 우승에 도전하거나 훈련장에서 슛을 연습하세요. 1인칭과 3인칭 시점으로 경기를 즐길 수 있습니다."
+    "summary_baller": "리그 우승에 도전하거나 훈련장에서 슛을 연습하세요. 1인칭과 3인칭 시점으로 경기를 즐길 수 있습니다.",
+    "openWorld": "오픈 월드",
+    "summary_duskward": "말을 타고 설산을 넘어 성 안의 천문 관측실을 탐험하거나 야전에서 기병대를 이끌고 돌격하세요.",
+    "help_duskward": "게임은 중국어로 표시됩니다. 탐험은 开放世界, 전투는 野外会战을 선택한 후 금색 버튼을 누르세요. WASD로 이동하고 J로 공격, K로 방어, X로 승마와 하마를 합니다. 휴대폰에서는 가로 화면으로 왼쪽 스틱과 오른쪽 버튼을 사용하세요."
   },
   "ja": {
     "lang": "ja",
@@ -507,7 +519,7 @@ const locales = {
     "localLink": "リンクをコピーしました。同じネットワーク内で開いてください。",
     "added": "お気に入りに追加しました",
     "removed": "お気に入りから削除しました",
-    "aboutOwn": "Usazxc の Breakwater と Beyond Earth は WebGL 2 対応の PC ブラウザで、キーボードとマウスを使って遊べます。",
+    "aboutOwn": "Duskward はタッチ操作とキーボードに対応しています。 Usazxc の Breakwater と Beyond Earth は WebGL 2 対応の PC ブラウザで、キーボードとマウスを使って遊べます。",
     "aboutMobile": "Salty Knuckles、Asteroid Outlaw、Baller はスマホと PC で各公式サイトから遊べます。",
     "aboutDemo": "THEOGONY の体験版には WebGPU のハードウェア対応がある PC ブラウザが必要です。",
     "aboutPrefs": "言語、お気に入り、履歴はこのブラウザに保存されます。サイトの言語を変えてもゲーム内の言語は変わりません。",
@@ -549,7 +561,10 @@ const locales = {
     "summary_saltyknuckles": "3人の格闘家から1人を選び、雨の港の4つのエリアを突破。ソロでも友だちと一緒でもボスに挑めます。",
     "summary_asteroid": "立体的な小惑星帯を飛び、鉱石を採掘。巡視船をかわして積み荷を港まで運びましょう。",
     "summary_theogony": "島々に暮らす部族を率い、採集と訓練に人員を配分。呪文で地形を変え、対戦を有利に進めましょう。",
-    "summary_baller": "リーグ優勝を目指すも、練習場でシュートを磨くも自由。一人称と三人称の視点を選べます。"
+    "summary_baller": "リーグ優勝を目指すも、練習場でシュートを磨くも自由。一人称と三人称の視点を選べます。",
+    "openWorld": "オープンワールド",
+    "summary_duskward": "馬で雪山を越えて城の天文台を探索したり、野戦で騎兵隊を率いて突撃したりできます。",
+    "help_duskward": "ゲームは中国語です。探索は「开放世界」、野戦は「野外会战」を選び、金色のボタンを押します。WASDで移動、Jで攻撃、Kで防御、Xで乗り降り。スマホは横向きで左のスティックと右のボタンを使います。"
   },
   "th": {
     "lang": "th",
@@ -617,7 +632,7 @@ const locales = {
     "localLink": "คัดลอกลิงก์แล้ว เปิดในเครือข่ายเดียวกัน",
     "added": "เพิ่มในรายการโปรดแล้ว",
     "removed": "นำออกจากรายการโปรดแล้ว",
-    "aboutOwn": "เล่น Breakwater และ Beyond Earth ของ Usazxc บนคอมพิวเตอร์ด้วยเมาส์ คีย์บอร์ด และเบราว์เซอร์ที่รองรับ WebGL 2",
+    "aboutOwn": "Duskward รองรับหน้าจอสัมผัสและคีย์บอร์ด เล่น Breakwater และ Beyond Earth ของ Usazxc บนคอมพิวเตอร์ด้วยเมาส์ คีย์บอร์ด และเบราว์เซอร์ที่รองรับ WebGL 2",
     "aboutMobile": "เล่น Salty Knuckles, Asteroid Outlaw และ Baller บนเว็บไซต์หลักได้ทั้งมือถือและคอมพิวเตอร์",
     "aboutDemo": "เดโม THEOGONY ต้องใช้เบราว์เซอร์บนคอมพิวเตอร์ที่รองรับ WebGPU ผ่านฮาร์ดแวร์",
     "aboutPrefs": "เบราว์เซอร์จะบันทึกภาษา เกมโปรด และเกมที่เล่นล่าสุด การเปลี่ยนภาษาของเว็บไซต์ไม่มีผลต่อภาษาในเกม",
@@ -659,7 +674,10 @@ const locales = {
     "summary_saltyknuckles": "เลือกนักสู้จากสามคน ฝ่าท่าเรือสี่เขตในคืนฝนตกคนเดียวหรือกับเพื่อน แล้วเผชิญหน้ากับบอส",
     "summary_asteroid": "ขับยานผ่านแถบดาวเคราะห์น้อยสามมิติ เก็บแร่แล้วหลบหน่วยลาดตระเวนเพื่อขนสินค้ากลับท่า",
     "summary_theogony": "นำชนเผ่าในหมู่เกาะ แบ่งคนไปเก็บทรัพยากรและฝึกฝน ใช้เวทมนตร์เปลี่ยนภูมิประเทศเพื่อชิงความได้เปรียบ",
-    "summary_baller": "ชิงแชมป์ลีกหรือฝึกยิงประตูในสนามซ้อม เลือกเล่นได้ทั้งมุมมองบุคคลที่หนึ่งและบุคคลที่สาม"
+    "summary_baller": "ชิงแชมป์ลีกหรือฝึกยิงประตูในสนามซ้อม เลือกเล่นได้ทั้งมุมมองบุคคลที่หนึ่งและบุคคลที่สาม",
+    "openWorld": "โลกเปิด",
+    "summary_duskward": "ขี่ม้าข้ามสันเขาหิมะ ลงจากม้าเพื่อสำรวจหอดูดาวในปราสาท หรือนำทหารม้าบุกในสนามรบ",
+    "help_duskward": "เกมเป็นภาษาจีน เลือก 开放世界 เพื่อสำรวจ หรือ 野外会战 เพื่อต่อสู้ แล้วกดปุ่มสีทอง ใช้ WASD เคลื่อนที่ J โจมตี K ป้องกัน และ X ขึ้นหรือลงม้า บนมือถือให้เล่นแนวนอน ใช้จอยซ้ายและปุ่มขวา"
   },
   "vi": {
     "lang": "vi",
@@ -727,7 +745,7 @@ const locales = {
     "localLink": "Đã sao chép liên kết. Hãy mở trong cùng mạng.",
     "added": "Đã thêm vào yêu thích",
     "removed": "Đã bỏ yêu thích",
-    "aboutOwn": "Chơi Breakwater và Beyond Earth của Usazxc trên máy tính với chuột, bàn phím và trình duyệt hỗ trợ WebGL 2.",
+    "aboutOwn": "Duskward hỗ trợ cảm ứng và bàn phím. Chơi Breakwater và Beyond Earth của Usazxc trên máy tính với chuột, bàn phím và trình duyệt hỗ trợ WebGL 2.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw và Baller mở trên trang chính thức bằng điện thoại hoặc máy tính.",
     "aboutDemo": "Bản thử THEOGONY cần trình duyệt máy tính hỗ trợ WebGPU bằng phần cứng.",
     "aboutPrefs": "Trình duyệt lưu ngôn ngữ, mục yêu thích và trò chơi gần đây. Đổi ngôn ngữ trang web không làm đổi ngôn ngữ trong trò chơi.",
@@ -769,7 +787,10 @@ const locales = {
     "summary_saltyknuckles": "Chọn một trong ba võ sĩ. Vượt qua bốn khu cảng trong đêm mưa một mình hoặc cùng bạn trước khi đấu trùm.",
     "summary_asteroid": "Lái tàu qua vành đai tiểu hành tinh 3D, khai thác quặng và tránh tuần tra để đưa hàng về cảng.",
     "summary_theogony": "Dẫn dắt bộ tộc trên quần đảo. Chia người đi thu thập và luyện quân, dùng phép thay đổi địa hình để giành lợi thế.",
-    "summary_baller": "Đua vô địch giải đấu hoặc tập sút bóng. Chọn góc nhìn thứ nhất hoặc thứ ba."
+    "summary_baller": "Đua vô địch giải đấu hoặc tập sút bóng. Chọn góc nhìn thứ nhất hoặc thứ ba.",
+    "openWorld": "Thế giới mở",
+    "summary_duskward": "Cưỡi ngựa qua đèo tuyết, xuống ngựa khám phá đài quan sát trong lâu đài hoặc dẫn đầu đội kỵ binh xung trận.",
+    "help_duskward": "Trò chơi dùng tiếng Trung. Chọn 开放世界 để khám phá hoặc 野外会战 để chiến đấu, rồi nhấn nút màu vàng. WASD để di chuyển, J tấn công, K đỡ đòn, X lên hoặc xuống ngựa. Trên điện thoại, xoay ngang và dùng cần trái cùng các nút bên phải."
   },
   "id": {
     "lang": "id",
@@ -837,7 +858,7 @@ const locales = {
     "localLink": "Tautan disalin. Buka di jaringan yang sama.",
     "added": "Ditambahkan ke favorit",
     "removed": "Dihapus dari favorit",
-    "aboutOwn": "Mainkan Breakwater dan Beyond Earth karya Usazxc di PC dengan mouse, keyboard, dan browser yang mendukung WebGL 2.",
+    "aboutOwn": "Duskward mendukung layar sentuh dan keyboard. Mainkan Breakwater dan Beyond Earth karya Usazxc di PC dengan mouse, keyboard, dan browser yang mendukung WebGL 2.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw, dan Baller bisa dimainkan di situs resmi lewat HP atau PC.",
     "aboutDemo": "Demo THEOGONY memerlukan browser PC dengan dukungan perangkat keras WebGPU.",
     "aboutPrefs": "Browser menyimpan bahasa, favorit, dan game terakhir. Mengganti bahasa situs tidak mengubah bahasa dalam game.",
@@ -879,7 +900,10 @@ const locales = {
     "summary_saltyknuckles": "Pilih satu dari tiga petarung. Lewati empat area pelabuhan di malam hujan sendirian atau bersama teman untuk menghadapi bos.",
     "summary_asteroid": "Terbang melintasi sabuk asteroid 3D, kumpulkan bijih dan hindari patroli untuk membawa kargo ke pelabuhan.",
     "summary_theogony": "Pimpin suku di kepulauan. Bagi tugas antara mencari sumber daya dan berlatih, lalu ubah medan dengan sihir.",
-    "summary_baller": "Kejar gelar liga atau berlatih menembak di lapangan. Pilih sudut pandang orang pertama atau ketiga."
+    "summary_baller": "Kejar gelar liga atau berlatih menembak di lapangan. Pilih sudut pandang orang pertama atau ketiga.",
+    "openWorld": "Dunia terbuka",
+    "summary_duskward": "Pacu kuda melintasi pegunungan bersalju, jelajahi observatorium di dalam kastel, atau pimpin serbuan pasukan berkuda.",
+    "help_duskward": "Gim berbahasa Mandarin. Pilih 开放世界 untuk menjelajah atau 野外会战 untuk bertempur, lalu tekan tombol emas. WASD untuk bergerak, J menyerang, K menangkis dan X naik atau turun kuda. Di ponsel, putar layar mendatar dan gunakan stik kiri serta tombol kanan."
   },
   "es": {
     "lang": "es",
@@ -947,7 +971,7 @@ const locales = {
     "localLink": "Enlace copiado. Ábrelo en la misma red.",
     "added": "Añadido a favoritos",
     "removed": "Quitado de favoritos",
-    "aboutOwn": "Juega a Breakwater y Beyond Earth de Usazxc en un navegador de PC con WebGL 2, teclado y ratón.",
+    "aboutOwn": "Duskward admite controles táctiles y teclado. Juega a Breakwater y Beyond Earth de Usazxc en un navegador de PC con WebGL 2, teclado y ratón.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw y Baller se abren en sus sitios oficiales en móvil y PC.",
     "aboutDemo": "La demo de THEOGONY requiere un navegador de PC con soporte de hardware para WebGPU.",
     "aboutPrefs": "El navegador guarda el idioma, los favoritos y los juegos recientes. Cambiar el idioma de la web no afecta al de los juegos.",
@@ -989,7 +1013,10 @@ const locales = {
     "summary_saltyknuckles": "Elige entre tres luchadores y cruza las cuatro zonas del puerto bajo la lluvia, a solas o en compañía, hasta llegar al jefe.",
     "summary_asteroid": "Surca un cinturón de asteroides en 3D, extrae mineral y esquiva patrullas para llevar la carga a puerto.",
     "summary_theogony": "Dirige una tribu en un archipiélago. Reparte las tareas de recolección y entrenamiento y transforma el terreno con hechizos.",
-    "summary_baller": "Lucha por la liga o practica tiros a puerta. Puedes jugar en primera o tercera persona."
+    "summary_baller": "Lucha por la liga o practica tiros a puerta. Puedes jugar en primera o tercera persona.",
+    "openWorld": "Mundo abierto",
+    "summary_duskward": "Cruza las montañas nevadas a caballo, explora el observatorio del castillo a pie o dirige una carga de caballería en campo abierto.",
+    "help_duskward": "El juego está en chino. Elige 开放世界 para explorar o 野外会战 para combatir y pulsa el botón dorado. Usa WASD para moverte, J para atacar, K para bloquear y X para montar o desmontar. En móvil, juega en horizontal con la palanca izquierda y los botones de la derecha."
   },
   "pt": {
     "lang": "pt-BR",
@@ -1057,7 +1084,7 @@ const locales = {
     "localLink": "Link copiado. Abra na mesma rede.",
     "added": "Adicionado aos favoritos",
     "removed": "Removido dos favoritos",
-    "aboutOwn": "Jogue Breakwater e Beyond Earth de Usazxc no PC com navegador compatível com WebGL 2, teclado e mouse.",
+    "aboutOwn": "Duskward aceita controles por toque e teclado. Jogue Breakwater e Beyond Earth de Usazxc no PC com navegador compatível com WebGL 2, teclado e mouse.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw e Baller abrem nos sites oficiais pelo celular ou PC.",
     "aboutDemo": "A demo de THEOGONY exige um navegador de PC com suporte de hardware a WebGPU.",
     "aboutPrefs": "O navegador salva seu idioma, favoritos e jogos recentes. Mudar o idioma do site não altera o dos jogos.",
@@ -1099,7 +1126,10 @@ const locales = {
     "summary_saltyknuckles": "Escolha um dos três lutadores e atravesse quatro áreas do porto sob a chuva, sozinho ou com um amigo, até chegar ao chefe.",
     "summary_asteroid": "Viaje por um cinturão de asteroides em 3D. Extraia minério e despiste as patrulhas para levar a carga ao porto.",
     "summary_theogony": "Lidere uma tribo no arquipélago. Divida as tarefas entre coleta e treinamento e mude o terreno com feitiços.",
-    "summary_baller": "Dispute o título da liga ou treine chutes a gol. Jogue em primeira ou terceira pessoa."
+    "summary_baller": "Dispute o título da liga ou treine chutes a gol. Jogue em primeira ou terceira pessoa.",
+    "openWorld": "Mundo aberto",
+    "summary_duskward": "Cavalgue pelas montanhas nevadas, explore o observatório do castelo a pé ou lidere uma carga de cavalaria em campo aberto.",
+    "help_duskward": "O jogo está em chinês. Escolha 开放世界 para explorar ou 野外会战 para lutar e toque no botão dourado. Use WASD para se mover, J para atacar, K para defender e X para montar ou desmontar. No celular, jogue na horizontal com o controle à esquerda e os botões à direita."
   },
   "fr": {
     "lang": "fr",
@@ -1167,7 +1197,7 @@ const locales = {
     "localLink": "Lien copié. Ouvrez-le sur le même réseau.",
     "added": "Ajouté aux favoris",
     "removed": "Retiré des favoris",
-    "aboutOwn": "Pour jouer à Breakwater et Beyond Earth d’Usazxc, utilisez un navigateur PC compatible WebGL 2, un clavier et une souris.",
+    "aboutOwn": "Duskward se joue au clavier ou sur écran tactile. Pour jouer à Breakwater et Beyond Earth d’Usazxc, utilisez un navigateur PC compatible WebGL 2, un clavier et une souris.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw et Baller s’ouvrent sur leurs sites officiels sur mobile et PC.",
     "aboutDemo": "La démo de THEOGONY nécessite un navigateur PC avec accélération matérielle WebGPU.",
     "aboutPrefs": "Votre navigateur mémorise la langue, les favoris et les jeux récents. Changer la langue du site ne modifie pas celle des jeux.",
@@ -1209,7 +1239,10 @@ const locales = {
     "summary_saltyknuckles": "Choisissez parmi trois combattants. En solo ou à deux, traversez les quatre zones du port sous la pluie et affrontez le boss.",
     "summary_asteroid": "Traversez une ceinture d’astéroïdes en 3D. Extrayez du minerai et évitez les patrouilles pour livrer la cargaison au port.",
     "summary_theogony": "Guidez une tribu dans un archipel. Répartissez ses membres entre récolte et entraînement, puis modifiez le terrain avec des sorts.",
-    "summary_baller": "Visez le titre ou entraînez-vous au tir. Jouez à la première ou à la troisième personne."
+    "summary_baller": "Visez le titre ou entraînez-vous au tir. Jouez à la première ou à la troisième personne.",
+    "openWorld": "Monde ouvert",
+    "summary_duskward": "Franchissez les cols enneigés à cheval, visitez l’observatoire du château à pied ou menez une charge de cavalerie en pleine bataille.",
+    "help_duskward": "Le jeu est en chinois. Choisissez 开放世界 pour explorer ou 野外会战 pour combattre, puis le bouton doré. WASD pour bouger, J pour attaquer, K pour parer et X pour monter ou descendre de cheval. Sur mobile, jouez en mode paysage avec le joystick à gauche et les boutons à droite."
   },
   "de": {
     "lang": "de",
@@ -1277,7 +1310,7 @@ const locales = {
     "localLink": "Link kopiert. Öffne ihn im selben Netzwerk.",
     "added": "Zu Favoriten hinzugefügt",
     "removed": "Aus Favoriten entfernt",
-    "aboutOwn": "Spiele Breakwater und Beyond Earth von Usazxc am PC mit WebGL 2, Tastatur und Maus.",
+    "aboutOwn": "Duskward unterstützt Touchsteuerung und Tastatur. Spiele Breakwater und Beyond Earth von Usazxc am PC mit WebGL 2, Tastatur und Maus.",
     "aboutMobile": "Salty Knuckles, Asteroid Outlaw und Baller öffnen sich auf dem Handy und am PC auf der jeweiligen Spielseite.",
     "aboutDemo": "Die Demo von THEOGONY benötigt einen PC-Browser mit WebGPU-Hardwareunterstützung.",
     "aboutPrefs": "Dieser Browser speichert Sprache, Favoriten und zuletzt gespielte Spiele. Die Sprache der Spiele bleibt unverändert.",
@@ -1319,6 +1352,9 @@ const locales = {
     "summary_saltyknuckles": "Wähle einen von drei Kämpfern. Schlage dich allein oder zu zweit durch vier verregnete Hafenviertel bis zum Boss.",
     "summary_asteroid": "Fliege durch einen 3D-Asteroidengürtel, baue Erz ab und bringe deine Fracht an den Patrouillen vorbei in den Hafen.",
     "summary_theogony": "Führe deinen Stamm auf den Inseln. Teile ihn zum Sammeln und Trainieren ein und verändere mit Zaubern das Gelände.",
-    "summary_baller": "Spiele um den Ligatitel oder übe Torschüsse. Wähle zwischen der Ego- und der Verfolgerperspektive."
+    "summary_baller": "Spiele um den Ligatitel oder übe Torschüsse. Wähle zwischen der Ego- und der Verfolgerperspektive.",
+    "openWorld": "Offene Welt",
+    "summary_duskward": "Reite über verschneite Pässe, erkunde die Sternwarte der Burg zu Fuß oder führe deine Reiter in die Schlacht.",
+    "help_duskward": "Das Spiel ist auf Chinesisch. Wähle 开放世界 zum Erkunden oder 野外会战 für eine Schlacht und drücke die goldene Taste. Mit WASD bewegst du dich, mit J greifst du an, mit K blockst du und mit X steigst du auf oder ab. Nutze am Handy im Querformat den linken Stick und die rechten Tasten."
   }
 };

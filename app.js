@@ -135,7 +135,7 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'16';
+  const version=document.documentElement.dataset.assets||'17';
   const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }
@@ -296,12 +296,12 @@ function launch(g,details=false){
     $('#detailTitle').focus({preventScroll:true});
     return;
   }
-  const embed=g.mode==='frame'&&!phone();
+  const embed=g.mode==='frame'&&(g.device==='both'||!phone());
   const frame=embed?`<iframe title="${esc(g.texts[language].name)}" src="${esc(g.url)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
       <button class="icon shrink" data-action="full">${icon('x')}</button>`:'';
   $('#play').innerHTML=`<div class="playHead"><button class="back" data-action="back"></button>
     <div class="meta"></div><div class="playActions" id="social"></div></div>
-    <div class="stage ${g.mode}">${frame}</div><div class="toolbar"></div>`;
+    <div class="stage ${g.mode}${embed&&g.device==='both'?' touchReady':''}">${frame}</div><div class="toolbar"></div>`;
   render();
   renderPlayerText();
   if(embed)remember(g.id);
