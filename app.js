@@ -135,7 +135,7 @@ function cover(g){
   const name=esc(g.texts[language].name);
   if(g.preview)return `<span class="fallback" aria-hidden="true">${name}</span>
     <img class="art remote" alt="${name} ${t('preview')}" src="${esc(g.preview)}" referrerpolicy="no-referrer" decoding="async">`;
-  const version=document.documentElement.dataset.assets||'17';
+  const version=document.documentElement.dataset.assets||'18';
   const description=g.kind==='app'?g.texts[language].genre:t('gameplay');
   return `<img class="art" alt="${name} ${esc(description)}" width="960" height="540" src="assets/shots/${encodeURIComponent(g.id)}.jpg?v=${version}" decoding="async" loading="eager">`;
 }

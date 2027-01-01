@@ -4,6 +4,9 @@ const titles = [
  ['duskward','Duskward','openWorld','action',
   'duskward 暮锋 暮鋒 骑马 骑兵 骑战 领军 野外会战 霜鹰 雪岭 天矛峰 长夜堡 中世纪 开放世界 medieval cavalry mounted combat horse knight horseback sword shield castle exploration',
   {author:'Usazxc',device:'both',mode:'frame',url:'https://usazxc.github.io/duskward-play/'}],
+ ['killthesky','Kill the Sky','action','shapeshifting',
+  'killthesky kill-the-sky rust hound the sovereign Grok Build 3D boss fantasy combat shapeshift 变身 變身 巨眼 猎犬 獵犬 天空 弑天 斩天 奇幻 形态切换',
+  {author:'apps.grok.bot',device:'both',mode:'link',url:'https://kill-the-sky.apps.grok.bot/'}],
  ['breakwater','Breakwater','shooter','action',
   'harbor missions Breakwater 闯关 海港',
   {"author":"Usazxc","device":"desktop","mode":"frame","url":"https://usazxc.github.io/breakwater/"}],
@@ -32,6 +35,10 @@ const production = {
   duskward:{
     tech:'Three.js r160 · WebGL',
     source:'https://github.com/Usazxc/duskward-play'
+  },
+  killthesky:{
+    tech:'Three.js · WebGL',studioUnknown:true,
+    source:'https://kill-the-sky.apps.grok.bot/'
   },
   breakwater:{
     tech:'JavaScript · WebGL 2',

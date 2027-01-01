@@ -68,7 +68,7 @@ const locales = {
     "added": "Added to favorites",
     "removed": "Removed from favorites",
     "aboutOwn": "Duskward supports touch and keyboard controls. Breakwater and Beyond Earth by Usazxc run here on PlayIsle. Use a desktop browser with WebGL 2, a keyboard and a mouse.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw and Baller open on their official sites on mobile and desktop.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw and Baller open on their official sites on mobile and desktop.",
     "aboutDemo": "The THEOGONY demo requires a desktop browser with hardware WebGPU support.",
     "aboutPrefs": "Your browser saves your language, favorites and recent games. Changing the site language leaves the games themselves unchanged.",
     "shooter": "Shooter",
@@ -112,7 +112,10 @@ const locales = {
     "summary_baller": "Chase the league title or practice on the training pitch. Play through the eyes of a footballer or follow the action from behind.",
     "openWorld": "Open world",
     "summary_duskward": "Ride through snowy passes and explore castles on foot, or lead a cavalry charge in a field battle.",
-    "help_duskward": "The game is in Chinese. Pick the left mode to explore or the right one to fight, then press the gold button. Move with WASD, attack with J, block with K and mount or dismount with X. On mobile, turn sideways and use the left stick and right buttons."
+    "help_duskward": "The game is in Chinese. Pick the left mode to explore or the right one to fight, then press the gold button. Move with WASD, attack with J, block with K and mount or dismount with X. On mobile, turn sideways and use the left stick and right buttons.",
+    "shapeshifting": "Shapeshifting",
+    "summary_killthesky": "Defeat the Rust Hound and take its form. Each new foe gives you another way to reach the giant eye in the sky.",
+    "help_killthesky": "On desktop, use WASD to move, Q to lock on, J to attack, K for your special and Shift to dodge. On mobile, play in landscape. Move with your left thumb, drag on the right to look around and hold Attack to keep striking."
   },
   "zh": {
     "lang": "zh-CN",
@@ -181,7 +184,7 @@ const locales = {
     "added": "已加入我的收藏",
     "removed": "已取消收藏",
     "aboutOwn": "《暮锋》支持手机触控和电脑键鼠。 《破浪突击》和《Beyond Earth》由 Usazxc 制作，推荐使用支持 WebGL 2 的电脑浏览器和键鼠。",
-    "aboutMobile": "《Salty Knuckles》《Asteroid Outlaw》和《Baller》支持手机和电脑，点击封面前往官网游玩。",
+    "aboutMobile": "《Kill the Sky》《Salty Knuckles》《Asteroid Outlaw》和《Baller》支持手机和电脑，点击封面前往官网游玩。",
     "aboutDemo": "《THEOGONY》试玩版需要支持硬件 WebGPU 的电脑浏览器。",
     "aboutPrefs": "语言偏好、收藏和最近玩过保存在当前浏览器。切换界面语言不会改变游戏内的语言。",
     "shooter": "射击",
@@ -225,7 +228,10 @@ const locales = {
     "summary_baller": "带领球队争夺联赛冠军，或进入训练场练习射门。可以切换第一人称和第三人称视角。",
     "openWorld": "开放世界",
     "summary_duskward": "骑马翻越雪岭，下马走进城堡的观星厅，或在野外会战中率领骑兵冲锋。",
-    "help_duskward": "选择「开放世界」或「野外会战」，再点下方金色按钮。WASD 移动，J 攻击，K 举盾，X 上下马，M 打开探索地图。手机建议横屏，左侧摇杆移动，右侧按钮战斗。"
+    "help_duskward": "选择「开放世界」或「野外会战」，再点下方金色按钮。WASD 移动，J 攻击，K 举盾，X 上下马，M 打开探索地图。手机建议横屏，左侧摇杆移动，右侧按钮战斗。",
+    "shapeshifting": "变身",
+    "summary_killthesky": "击败锈铁猎犬，变成它。每战胜一个新对手，你就多一种形态和能力，离天空中的巨眼也更近一步。",
+    "help_killthesky": "电脑用 WASD 移动，Q 锁定，J 攻击，K 施放特殊技能，Shift 闪避。手机建议横屏，左手移动，右侧滑动调整视角，长按 Attack 连续攻击。"
   },
   "tw": {
     "lang": "zh-TW",
@@ -294,7 +300,7 @@ const locales = {
     "added": "已加入收藏",
     "removed": "已取消收藏",
     "aboutOwn": "《暮鋒》支援手機觸控與電腦鍵鼠。 《破浪突擊》和《Beyond Earth》由 Usazxc 製作，建議使用支援 WebGL 2 的電腦瀏覽器及鍵鼠。",
-    "aboutMobile": "《Salty Knuckles》《Asteroid Outlaw》和《Baller》支援手機和電腦，點選封面前往官網遊玩。",
+    "aboutMobile": "《Kill the Sky》《Salty Knuckles》《Asteroid Outlaw》和《Baller》支援手機和電腦，點選封面前往官網遊玩。",
     "aboutDemo": "《THEOGONY》試玩版需要支援硬體 WebGPU 的電腦瀏覽器。",
     "aboutPrefs": "語言偏好、收藏和最近玩過的遊戲會儲存在瀏覽器。切換網站語言不會改變遊戲內的語言。",
     "shooter": "射擊",
@@ -338,7 +344,10 @@ const locales = {
     "summary_baller": "帶領球隊爭奪聯賽冠軍，或到訓練場練習射門。可切換第一人稱和第三人稱視角。",
     "openWorld": "開放世界",
     "summary_duskward": "騎馬翻越雪嶺，下馬走進城堡的觀星廳，或在野外會戰中率領騎兵衝鋒。",
-    "help_duskward": "選擇「开放世界」或「野外会战」，再點下方金色按鈕。WASD 移動，J 攻擊，K 舉盾，X 上下馬，M 開啟探索地圖。手機建議橫向遊玩，左側搖桿移動，右側按鈕戰鬥。"
+    "help_duskward": "選擇「开放世界」或「野外会战」，再點下方金色按鈕。WASD 移動，J 攻擊，K 舉盾，X 上下馬，M 開啟探索地圖。手機建議橫向遊玩，左側搖桿移動，右側按鈕戰鬥。",
+    "shapeshifting": "變身",
+    "summary_killthesky": "擊敗鏽鐵獵犬，化身為牠。每戰勝一個新對手，你就多一種形態與能力，離天空中的巨眼也更近一步。",
+    "help_killthesky": "電腦用 WASD 移動，Q 鎖定，J 攻擊，K 施放特殊技能，Shift 閃避。手機建議橫向遊玩，左手移動，滑動右側調整視角，長按 Attack 連續攻擊。"
   },
   "ko": {
     "lang": "ko",
@@ -407,7 +416,7 @@ const locales = {
     "added": "즐겨찾기에 추가됨",
     "removed": "즐겨찾기에서 삭제됨",
     "aboutOwn": "Duskward는 터치와 키보드 조작을 지원합니다. Usazxc의 Breakwater와 Beyond Earth는 WebGL 2를 지원하는 PC 브라우저에서 키보드와 마우스로 즐기세요.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw, Baller는 모바일과 PC에서 공식 사이트로 연결됩니다.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw, Baller는 모바일과 PC에서 공식 사이트로 연결됩니다.",
     "aboutDemo": "THEOGONY 체험판은 하드웨어 WebGPU를 지원하는 PC 브라우저가 필요합니다.",
     "aboutPrefs": "언어, 즐겨찾기와 최근 게임은 이 브라우저에 저장됩니다. 사이트 언어를 바꿔도 게임 언어는 유지됩니다.",
     "shooter": "슈팅",
@@ -451,7 +460,10 @@ const locales = {
     "summary_baller": "리그 우승에 도전하거나 훈련장에서 슛을 연습하세요. 1인칭과 3인칭 시점으로 경기를 즐길 수 있습니다.",
     "openWorld": "오픈 월드",
     "summary_duskward": "말을 타고 설산을 넘어 성 안의 천문 관측실을 탐험하거나 야전에서 기병대를 이끌고 돌격하세요.",
-    "help_duskward": "게임은 중국어로 표시됩니다. 탐험은 开放世界, 전투는 野外会战을 선택한 후 금색 버튼을 누르세요. WASD로 이동하고 J로 공격, K로 방어, X로 승마와 하마를 합니다. 휴대폰에서는 가로 화면으로 왼쪽 스틱과 오른쪽 버튼을 사용하세요."
+    "help_duskward": "게임은 중국어로 표시됩니다. 탐험은 开放世界, 전투는 野外会战을 선택한 후 금색 버튼을 누르세요. WASD로 이동하고 J로 공격, K로 방어, X로 승마와 하마를 합니다. 휴대폰에서는 가로 화면으로 왼쪽 스틱과 오른쪽 버튼을 사용하세요.",
+    "shapeshifting": "변신",
+    "summary_killthesky": "녹슨 사냥개를 쓰러뜨리고 그 모습으로 변신하세요. 새로운 적을 물리칠 때마다 얻는 능력으로 하늘의 거대한 눈에 다가가세요.",
+    "help_killthesky": "PC에서는 WASD로 이동하고 Q로 적을 고정합니다. J는 공격, K는 특수 기술, Shift는 회피입니다. 휴대폰은 가로로 돌려 왼손으로 이동하고 오른쪽을 밀어 시점을 바꾸세요. Attack을 길게 누르면 연속 공격합니다."
   },
   "ja": {
     "lang": "ja",
@@ -520,7 +532,7 @@ const locales = {
     "added": "お気に入りに追加しました",
     "removed": "お気に入りから削除しました",
     "aboutOwn": "Duskward はタッチ操作とキーボードに対応しています。 Usazxc の Breakwater と Beyond Earth は WebGL 2 対応の PC ブラウザで、キーボードとマウスを使って遊べます。",
-    "aboutMobile": "Salty Knuckles、Asteroid Outlaw、Baller はスマホと PC で各公式サイトから遊べます。",
+    "aboutMobile": "Kill the Sky、Salty Knuckles、Asteroid Outlaw、Baller はスマホと PC で各公式サイトから遊べます。",
     "aboutDemo": "THEOGONY の体験版には WebGPU のハードウェア対応がある PC ブラウザが必要です。",
     "aboutPrefs": "言語、お気に入り、履歴はこのブラウザに保存されます。サイトの言語を変えてもゲーム内の言語は変わりません。",
     "shooter": "シューティング",
@@ -564,7 +576,10 @@ const locales = {
     "summary_baller": "リーグ優勝を目指すも、練習場でシュートを磨くも自由。一人称と三人称の視点を選べます。",
     "openWorld": "オープンワールド",
     "summary_duskward": "馬で雪山を越えて城の天文台を探索したり、野戦で騎兵隊を率いて突撃したりできます。",
-    "help_duskward": "ゲームは中国語です。探索は「开放世界」、野戦は「野外会战」を選び、金色のボタンを押します。WASDで移動、Jで攻撃、Kで防御、Xで乗り降り。スマホは横向きで左のスティックと右のボタンを使います。"
+    "help_duskward": "ゲームは中国語です。探索は「开放世界」、野戦は「野外会战」を選び、金色のボタンを押します。WASDで移動、Jで攻撃、Kで防御、Xで乗り降り。スマホは横向きで左のスティックと右のボタンを使います。",
+    "shapeshifting": "変身",
+    "summary_killthesky": "錆びた猟犬を倒し、その姿に変身しよう。新たな敵から得た能力を使い、空に浮かぶ巨大な眼を目指そう。",
+    "help_killthesky": "PCではWASDで移動、Qでロックオン、Jで攻撃、Kで特殊技、Shiftで回避。スマホは横向きで、左手で移動し、右側をスワイプして視点を変えます。Attackの長押しで連続攻撃できます。"
   },
   "th": {
     "lang": "th",
@@ -633,7 +648,7 @@ const locales = {
     "added": "เพิ่มในรายการโปรดแล้ว",
     "removed": "นำออกจากรายการโปรดแล้ว",
     "aboutOwn": "Duskward รองรับหน้าจอสัมผัสและคีย์บอร์ด เล่น Breakwater และ Beyond Earth ของ Usazxc บนคอมพิวเตอร์ด้วยเมาส์ คีย์บอร์ด และเบราว์เซอร์ที่รองรับ WebGL 2",
-    "aboutMobile": "เล่น Salty Knuckles, Asteroid Outlaw และ Baller บนเว็บไซต์หลักได้ทั้งมือถือและคอมพิวเตอร์",
+    "aboutMobile": "เล่น Kill the Sky, Salty Knuckles, Asteroid Outlaw และ Baller บนเว็บไซต์หลักได้ทั้งมือถือและคอมพิวเตอร์",
     "aboutDemo": "เดโม THEOGONY ต้องใช้เบราว์เซอร์บนคอมพิวเตอร์ที่รองรับ WebGPU ผ่านฮาร์ดแวร์",
     "aboutPrefs": "เบราว์เซอร์จะบันทึกภาษา เกมโปรด และเกมที่เล่นล่าสุด การเปลี่ยนภาษาของเว็บไซต์ไม่มีผลต่อภาษาในเกม",
     "shooter": "ยิงปืน",
@@ -677,7 +692,10 @@ const locales = {
     "summary_baller": "ชิงแชมป์ลีกหรือฝึกยิงประตูในสนามซ้อม เลือกเล่นได้ทั้งมุมมองบุคคลที่หนึ่งและบุคคลที่สาม",
     "openWorld": "โลกเปิด",
     "summary_duskward": "ขี่ม้าข้ามสันเขาหิมะ ลงจากม้าเพื่อสำรวจหอดูดาวในปราสาท หรือนำทหารม้าบุกในสนามรบ",
-    "help_duskward": "เกมเป็นภาษาจีน เลือก 开放世界 เพื่อสำรวจ หรือ 野外会战 เพื่อต่อสู้ แล้วกดปุ่มสีทอง ใช้ WASD เคลื่อนที่ J โจมตี K ป้องกัน และ X ขึ้นหรือลงม้า บนมือถือให้เล่นแนวนอน ใช้จอยซ้ายและปุ่มขวา"
+    "help_duskward": "เกมเป็นภาษาจีน เลือก 开放世界 เพื่อสำรวจ หรือ 野外会战 เพื่อต่อสู้ แล้วกดปุ่มสีทอง ใช้ WASD เคลื่อนที่ J โจมตี K ป้องกัน และ X ขึ้นหรือลงม้า บนมือถือให้เล่นแนวนอน ใช้จอยซ้ายและปุ่มขวา",
+    "shapeshifting": "แปลงร่าง",
+    "summary_killthesky": "โค่นหมาล่าเนื้อเหล็กสนิมแล้วแปลงร่างเป็นมัน ใช้พลังที่ได้จากศัตรูแต่ละตัวเพื่อไปให้ถึงดวงตายักษ์บนท้องฟ้า",
+    "help_killthesky": "บนคอมพิวเตอร์ใช้ WASD เพื่อเคลื่อนที่ กด Q ล็อกเป้า J โจมตี K ใช้ท่าพิเศษ และ Shift หลบ บนมือถือให้เล่นแนวนอน ใช้นิ้วซ้ายเคลื่อนที่ ลากด้านขวาเพื่อหมุนกล้อง และกด Attack ค้างเพื่อโจมตีต่อเนื่อง"
   },
   "vi": {
     "lang": "vi",
@@ -746,7 +764,7 @@ const locales = {
     "added": "Đã thêm vào yêu thích",
     "removed": "Đã bỏ yêu thích",
     "aboutOwn": "Duskward hỗ trợ cảm ứng và bàn phím. Chơi Breakwater và Beyond Earth của Usazxc trên máy tính với chuột, bàn phím và trình duyệt hỗ trợ WebGL 2.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw và Baller mở trên trang chính thức bằng điện thoại hoặc máy tính.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw và Baller mở trên trang chính thức bằng điện thoại hoặc máy tính.",
     "aboutDemo": "Bản thử THEOGONY cần trình duyệt máy tính hỗ trợ WebGPU bằng phần cứng.",
     "aboutPrefs": "Trình duyệt lưu ngôn ngữ, mục yêu thích và trò chơi gần đây. Đổi ngôn ngữ trang web không làm đổi ngôn ngữ trong trò chơi.",
     "shooter": "Bắn súng",
@@ -790,7 +808,10 @@ const locales = {
     "summary_baller": "Đua vô địch giải đấu hoặc tập sút bóng. Chọn góc nhìn thứ nhất hoặc thứ ba.",
     "openWorld": "Thế giới mở",
     "summary_duskward": "Cưỡi ngựa qua đèo tuyết, xuống ngựa khám phá đài quan sát trong lâu đài hoặc dẫn đầu đội kỵ binh xung trận.",
-    "help_duskward": "Trò chơi dùng tiếng Trung. Chọn 开放世界 để khám phá hoặc 野外会战 để chiến đấu, rồi nhấn nút màu vàng. WASD để di chuyển, J tấn công, K đỡ đòn, X lên hoặc xuống ngựa. Trên điện thoại, xoay ngang và dùng cần trái cùng các nút bên phải."
+    "help_duskward": "Trò chơi dùng tiếng Trung. Chọn 开放世界 để khám phá hoặc 野外会战 để chiến đấu, rồi nhấn nút màu vàng. WASD để di chuyển, J tấn công, K đỡ đòn, X lên hoặc xuống ngựa. Trên điện thoại, xoay ngang và dùng cần trái cùng các nút bên phải.",
+    "shapeshifting": "Biến hình",
+    "summary_killthesky": "Hạ gục Chó Săn Gỉ Sét rồi hóa thân thành nó. Dùng sức mạnh của từng kẻ địch mới để tiến gần hơn đến con mắt khổng lồ trên trời.",
+    "help_killthesky": "Trên máy tính, dùng WASD để di chuyển, Q khóa mục tiêu, J tấn công, K dùng chiêu đặc biệt và Shift né đòn. Trên điện thoại, xoay ngang màn hình, di chuyển bằng ngón trái, vuốt bên phải để nhìn quanh và giữ Attack để đánh liên tục."
   },
   "id": {
     "lang": "id",
@@ -859,7 +880,7 @@ const locales = {
     "added": "Ditambahkan ke favorit",
     "removed": "Dihapus dari favorit",
     "aboutOwn": "Duskward mendukung layar sentuh dan keyboard. Mainkan Breakwater dan Beyond Earth karya Usazxc di PC dengan mouse, keyboard, dan browser yang mendukung WebGL 2.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw, dan Baller bisa dimainkan di situs resmi lewat HP atau PC.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw, dan Baller bisa dimainkan di situs resmi lewat HP atau PC.",
     "aboutDemo": "Demo THEOGONY memerlukan browser PC dengan dukungan perangkat keras WebGPU.",
     "aboutPrefs": "Browser menyimpan bahasa, favorit, dan game terakhir. Mengganti bahasa situs tidak mengubah bahasa dalam game.",
     "shooter": "Tembak-menembak",
@@ -903,7 +924,10 @@ const locales = {
     "summary_baller": "Kejar gelar liga atau berlatih menembak di lapangan. Pilih sudut pandang orang pertama atau ketiga.",
     "openWorld": "Dunia terbuka",
     "summary_duskward": "Pacu kuda melintasi pegunungan bersalju, jelajahi observatorium di dalam kastel, atau pimpin serbuan pasukan berkuda.",
-    "help_duskward": "Gim berbahasa Mandarin. Pilih 开放世界 untuk menjelajah atau 野外会战 untuk bertempur, lalu tekan tombol emas. WASD untuk bergerak, J menyerang, K menangkis dan X naik atau turun kuda. Di ponsel, putar layar mendatar dan gunakan stik kiri serta tombol kanan."
+    "help_duskward": "Gim berbahasa Mandarin. Pilih 开放世界 untuk menjelajah atau 野外会战 untuk bertempur, lalu tekan tombol emas. WASD untuk bergerak, J menyerang, K menangkis dan X naik atau turun kuda. Di ponsel, putar layar mendatar dan gunakan stik kiri serta tombol kanan.",
+    "shapeshifting": "Berubah wujud",
+    "summary_killthesky": "Kalahkan Rust Hound dan ambil wujudnya. Gunakan kemampuan tiap musuh baru yang kamu kalahkan untuk mencapai mata raksasa di langit.",
+    "help_killthesky": "Di PC, gunakan WASD untuk bergerak, Q untuk mengunci sasaran, J untuk menyerang, K untuk jurus khusus dan Shift untuk menghindar. Di HP, mainkan dalam posisi mendatar. Gerakkan jempol kiri untuk berjalan, usap sisi kanan untuk melihat sekitar dan tahan Attack untuk terus menyerang."
   },
   "es": {
     "lang": "es",
@@ -972,7 +996,7 @@ const locales = {
     "added": "Añadido a favoritos",
     "removed": "Quitado de favoritos",
     "aboutOwn": "Duskward admite controles táctiles y teclado. Juega a Breakwater y Beyond Earth de Usazxc en un navegador de PC con WebGL 2, teclado y ratón.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw y Baller se abren en sus sitios oficiales en móvil y PC.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw y Baller se abren en sus sitios oficiales en móvil y PC.",
     "aboutDemo": "La demo de THEOGONY requiere un navegador de PC con soporte de hardware para WebGPU.",
     "aboutPrefs": "El navegador guarda el idioma, los favoritos y los juegos recientes. Cambiar el idioma de la web no afecta al de los juegos.",
     "shooter": "Disparos",
@@ -1016,7 +1040,10 @@ const locales = {
     "summary_baller": "Lucha por la liga o practica tiros a puerta. Puedes jugar en primera o tercera persona.",
     "openWorld": "Mundo abierto",
     "summary_duskward": "Cruza las montañas nevadas a caballo, explora el observatorio del castillo a pie o dirige una carga de caballería en campo abierto.",
-    "help_duskward": "El juego está en chino. Elige 开放世界 para explorar o 野外会战 para combatir y pulsa el botón dorado. Usa WASD para moverte, J para atacar, K para bloquear y X para montar o desmontar. En móvil, juega en horizontal con la palanca izquierda y los botones de la derecha."
+    "help_duskward": "El juego está en chino. Elige 开放世界 para explorar o 野外会战 para combatir y pulsa el botón dorado. Usa WASD para moverte, J para atacar, K para bloquear y X para montar o desmontar. En móvil, juega en horizontal con la palanca izquierda y los botones de la derecha.",
+    "shapeshifting": "Transformación",
+    "summary_killthesky": "Vence al sabueso de óxido y adopta su forma. Usa los poderes de cada nuevo rival para acercarte al ojo gigante que flota en el cielo.",
+    "help_killthesky": "En PC, usa WASD para moverte, Q para fijar el objetivo, J para atacar, K para la habilidad especial y Shift para esquivar. En móvil, juega en horizontal. Muévete con el pulgar izquierdo, desliza el dedo a la derecha para mirar y mantén pulsado Attack para encadenar golpes."
   },
   "pt": {
     "lang": "pt-BR",
@@ -1085,7 +1112,7 @@ const locales = {
     "added": "Adicionado aos favoritos",
     "removed": "Removido dos favoritos",
     "aboutOwn": "Duskward aceita controles por toque e teclado. Jogue Breakwater e Beyond Earth de Usazxc no PC com navegador compatível com WebGL 2, teclado e mouse.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw e Baller abrem nos sites oficiais pelo celular ou PC.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw e Baller abrem nos sites oficiais pelo celular ou PC.",
     "aboutDemo": "A demo de THEOGONY exige um navegador de PC com suporte de hardware a WebGPU.",
     "aboutPrefs": "O navegador salva seu idioma, favoritos e jogos recentes. Mudar o idioma do site não altera o dos jogos.",
     "shooter": "Tiro",
@@ -1129,7 +1156,10 @@ const locales = {
     "summary_baller": "Dispute o título da liga ou treine chutes a gol. Jogue em primeira ou terceira pessoa.",
     "openWorld": "Mundo aberto",
     "summary_duskward": "Cavalgue pelas montanhas nevadas, explore o observatório do castelo a pé ou lidere uma carga de cavalaria em campo aberto.",
-    "help_duskward": "O jogo está em chinês. Escolha 开放世界 para explorar ou 野外会战 para lutar e toque no botão dourado. Use WASD para se mover, J para atacar, K para defender e X para montar ou desmontar. No celular, jogue na horizontal com o controle à esquerda e os botões à direita."
+    "help_duskward": "O jogo está em chinês. Escolha 开放世界 para explorar ou 野外会战 para lutar e toque no botão dourado. Use WASD para se mover, J para atacar, K para defender e X para montar ou desmontar. No celular, jogue na horizontal com o controle à esquerda e os botões à direita.",
+    "shapeshifting": "Transformação",
+    "summary_killthesky": "Derrote o cão de ferrugem e assuma a forma dele. Use os poderes de cada novo inimigo para chegar ao olho gigante que paira no céu.",
+    "help_killthesky": "No PC, use WASD para se mover, Q para fixar o alvo, J para atacar, K para a habilidade especial e Shift para esquivar. No celular, jogue na horizontal. Mova-se com o polegar esquerdo, deslize o dedo no lado direito para olhar ao redor e segure Attack para atacar sem parar."
   },
   "fr": {
     "lang": "fr",
@@ -1198,7 +1228,7 @@ const locales = {
     "added": "Ajouté aux favoris",
     "removed": "Retiré des favoris",
     "aboutOwn": "Duskward se joue au clavier ou sur écran tactile. Pour jouer à Breakwater et Beyond Earth d’Usazxc, utilisez un navigateur PC compatible WebGL 2, un clavier et une souris.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw et Baller s’ouvrent sur leurs sites officiels sur mobile et PC.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw et Baller s’ouvrent sur leurs sites officiels sur mobile et PC.",
     "aboutDemo": "La démo de THEOGONY nécessite un navigateur PC avec accélération matérielle WebGPU.",
     "aboutPrefs": "Votre navigateur mémorise la langue, les favoris et les jeux récents. Changer la langue du site ne modifie pas celle des jeux.",
     "shooter": "Tir",
@@ -1242,7 +1272,10 @@ const locales = {
     "summary_baller": "Visez le titre ou entraînez-vous au tir. Jouez à la première ou à la troisième personne.",
     "openWorld": "Monde ouvert",
     "summary_duskward": "Franchissez les cols enneigés à cheval, visitez l’observatoire du château à pied ou menez une charge de cavalerie en pleine bataille.",
-    "help_duskward": "Le jeu est en chinois. Choisissez 开放世界 pour explorer ou 野外会战 pour combattre, puis le bouton doré. WASD pour bouger, J pour attaquer, K pour parer et X pour monter ou descendre de cheval. Sur mobile, jouez en mode paysage avec le joystick à gauche et les boutons à droite."
+    "help_duskward": "Le jeu est en chinois. Choisissez 开放世界 pour explorer ou 野外会战 pour combattre, puis le bouton doré. WASD pour bouger, J pour attaquer, K pour parer et X pour monter ou descendre de cheval. Sur mobile, jouez en mode paysage avec le joystick à gauche et les boutons à droite.",
+    "shapeshifting": "Métamorphose",
+    "summary_killthesky": "Terrassez le molosse de rouille et prenez sa forme. Les pouvoirs de chaque nouvel adversaire vaincu vous rapprochent de l’œil géant qui flotte dans le ciel.",
+    "help_killthesky": "Sur ordinateur, utilisez WASD pour vous déplacer, Q pour verrouiller une cible, J pour attaquer, K pour la capacité spéciale et Maj pour esquiver. Sur mobile, jouez en mode paysage. Déplacez-vous avec le pouce gauche, glissez à droite pour regarder autour de vous et maintenez Attack pour enchaîner les coups."
   },
   "de": {
     "lang": "de",
@@ -1311,7 +1344,7 @@ const locales = {
     "added": "Zu Favoriten hinzugefügt",
     "removed": "Aus Favoriten entfernt",
     "aboutOwn": "Duskward unterstützt Touchsteuerung und Tastatur. Spiele Breakwater und Beyond Earth von Usazxc am PC mit WebGL 2, Tastatur und Maus.",
-    "aboutMobile": "Salty Knuckles, Asteroid Outlaw und Baller öffnen sich auf dem Handy und am PC auf der jeweiligen Spielseite.",
+    "aboutMobile": "Kill the Sky, Salty Knuckles, Asteroid Outlaw und Baller öffnen sich auf dem Handy und am PC auf der jeweiligen Spielseite.",
     "aboutDemo": "Die Demo von THEOGONY benötigt einen PC-Browser mit WebGPU-Hardwareunterstützung.",
     "aboutPrefs": "Dieser Browser speichert Sprache, Favoriten und zuletzt gespielte Spiele. Die Sprache der Spiele bleibt unverändert.",
     "shooter": "Shooter",
@@ -1355,6 +1388,9 @@ const locales = {
     "summary_baller": "Spiele um den Ligatitel oder übe Torschüsse. Wähle zwischen der Ego- und der Verfolgerperspektive.",
     "openWorld": "Offene Welt",
     "summary_duskward": "Reite über verschneite Pässe, erkunde die Sternwarte der Burg zu Fuß oder führe deine Reiter in die Schlacht.",
-    "help_duskward": "Das Spiel ist auf Chinesisch. Wähle 开放世界 zum Erkunden oder 野外会战 für eine Schlacht und drücke die goldene Taste. Mit WASD bewegst du dich, mit J greifst du an, mit K blockst du und mit X steigst du auf oder ab. Nutze am Handy im Querformat den linken Stick und die rechten Tasten."
+    "help_duskward": "Das Spiel ist auf Chinesisch. Wähle 开放世界 zum Erkunden oder 野外会战 für eine Schlacht und drücke die goldene Taste. Mit WASD bewegst du dich, mit J greifst du an, mit K blockst du und mit X steigst du auf oder ab. Nutze am Handy im Querformat den linken Stick und die rechten Tasten.",
+    "shapeshifting": "Gestaltwandel",
+    "summary_killthesky": "Besiege den Rosthund und nimm seine Gestalt an. Nutze die Kräfte jedes neuen Gegners, um das riesige Auge am Himmel zu erreichen.",
+    "help_killthesky": "Am PC bewegst du dich mit WASD. Mit Q visierst du dein Ziel an, mit J greifst du an, mit K setzt du deine Spezialfähigkeit ein und mit Umschalt weichst du aus. Spiele am Handy im Querformat. Bewege dich mit dem linken Daumen, wische rechts zum Umsehen und halte Attack für eine Schlagfolge gedrückt."
   }
 };

@@ -1,4 +1,4 @@
-# PlayIsle 即玩岛 · H5 v0.17.0
+# PlayIsle 即玩岛 · H5 v0.18.0
 
 [打开即玩岛](https://usazxc.github.io/play-isle-web/)　·　[更新记录](https://github.com/Usazxc/play-isle-web/commits/main/)
 
@@ -22,6 +22,7 @@ PlayIsle opens in English. Use the globe in the top right to choose from 12 lang
 
 ## 手机和电脑都能玩的独立游戏
 
+- [Kill the Sky](https://kill-the-sky.apps.grok.bot/) · 击败猎犬，化身为它，借助新能力挑战天空中的巨眼。[游戏详情](https://usazxc.github.io/play-isle-web/#details/killthesky)
 - [Salty Knuckles](https://indieailabs.com/saltyknuckles/) · Indie AI Labs 的单人或双人横版格斗游戏。
 - [Asteroid Outlaw: The Cove Runner](https://sketchnscript.com/software/asteroid-outlaw/app.html) · Sketch & Script Studio 的 3D 太空射击游戏。
 - [Baller 测试版](https://pravorovnick.tech/baller/play/) · Nick Pravorov 的 3D 足球游戏，可参加联赛或单人训练，手机建议横屏。
